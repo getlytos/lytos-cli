@@ -16,6 +16,12 @@ updates:
       actions:
         patterns: ["*"]
 
+  # npm: minor and patch only. A major version changes a contract (commander 15 raises the
+  # Node floor to 22.12, TypeScript 7 is outside what typescript-eslint supports), so it is
+  # a decision with a plan, not a monthly pull request. Mixed in one group, a single blocked
+  # major turns the whole pull request red (#96) and costs a full CI run for nothing.
+  # Majors are read by hand with `npm outdated`. This `ignore` applies to version updates
+  # only: security updates are not affected.
   - package-ecosystem: npm
     directory: /
     schedule:
@@ -24,5 +30,10 @@ updates:
     groups:
       production:
         dependency-type: production
+        update-types: [minor, patch]
       development:
         dependency-type: development
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
