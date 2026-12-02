@@ -8,7 +8,7 @@ complexity: standard
 domain: [docs, method]
 skill: documentation
 skills_aux: []
-status: 3-in-progress
+status: 4-review
 depends: []
 created: 2026-12-02
 schema_version: 2
@@ -82,11 +82,11 @@ headings, the code and the links.
 
 ## Definition of done
 
-- [ ] `.lytos/scripts/generate-board.py` has no French left, byte-compiles, and on this repo's board writes the same `BOARD.md` as before apart from the translated labels — verify: auto
-- [ ] `.lytos/skills/documentation/SKILL.md` and `method/skills/documentation/SKILL.md` are identical and their examples use English identifiers and docstrings — verify: auto
-- [ ] The archived and done issue files listed above, and `CLAUDE.md`, have no French left outside quoted subject matter — verify: auto
-- [ ] No frontmatter line of any touched issue file changed, and no file under `src/`, `tests/`, `docs/fr/`, `.github/` or `package.json` changed — verify: auto
-- [ ] `lyt lint` reports no more errors than before, and `npm test`, `format:check`, `lint`, `typecheck`, `secrets:scan` and `build` pass — verify: auto
+- [x] `.lytos/scripts/generate-board.py` has no French left, byte-compiles, and on this repo's board writes the same `BOARD.md` as before apart from the translated labels — verify: auto
+- [x] `.lytos/skills/documentation/SKILL.md` and `method/skills/documentation/SKILL.md` are identical and their examples use English identifiers and docstrings — verify: auto
+- [x] The archived and done issue files listed above, and `CLAUDE.md`, have no French left outside quoted subject matter — verify: auto
+- [x] No frontmatter line of any touched issue file changed, and no file under `src/`, `tests/`, `docs/fr/`, `.github/` or `package.json` changed — verify: auto
+- [x] `lyt lint` reports no more errors than before, and `npm test`, `format:check`, `lint`, `typecheck`, `secrets:scan` and `build` pass — verify: auto
 - [ ] Every French hit left by the final scan is intentional French, quoted subject matter, or a false positive — verify: human
 - [ ] The translations keep the meaning of the originals and read as natural English — verify: human
 - [ ] The CI check passes on the pull request — verify: auto

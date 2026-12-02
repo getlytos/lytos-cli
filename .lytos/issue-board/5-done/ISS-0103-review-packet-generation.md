@@ -64,7 +64,7 @@ it **resists the rubber stamp** — doubt comes before green.
 The review packet preserves its doubt-first ordering and now displays `go-pending-human` in the decision section. No machine-verifiable defect remains.
 
 ### Awaiting human judgment
-- [ ] Layout « doute d'abord » : vert relégué en fin de rapport
+- [ ] "Doubt first" layout: green items relegated to the end of the report
 
 
 **Verdict:** NO_GO

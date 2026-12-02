@@ -68,8 +68,8 @@ flags the missing ones.
 `baselineViolations()` now enforces the six low-tier floor gates, detects removal, narrowing, and kind downgrades, and is wired into doctor with regression coverage. The documentation marker is mapped to the current closed verification taxonomy.
 
 ### Awaiting human judgment
-- [ ] Doc L1 du mécanisme
-- [ ] Le tiering par défaut est-il sain pour de vrais projets
+- [ ] L1 doc of the mechanism
+- [ ] Is the default tiering sound for real projects
 
 
 **Verdict:** NO_GO

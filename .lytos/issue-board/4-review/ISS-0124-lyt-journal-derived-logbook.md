@@ -78,8 +78,8 @@ the entry. `--json` so the **App** can render it (timeline + drill-down, directi
 The journal now has the promised mixed-board and no-verdict coverage, and the command plus its derived-output contract are documented in the public command reference. No machine-verifiable defect remains.
 
 ### Awaiting human judgment
-- [ ] Le récit est-il réellement lisible par un non-technique
-- [ ] Doc de la commande + du format, doc L1
+- [ ] Is the narrative genuinely readable by a non-technical reader
+- [ ] Docs for the command and the format, L1 doc
 
 
 **Verdict:** NO_GO

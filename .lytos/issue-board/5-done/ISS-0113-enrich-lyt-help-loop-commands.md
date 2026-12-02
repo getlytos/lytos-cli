@@ -57,7 +57,7 @@ exposes the primitives and the wrapper/App orchestrate them.
 The CLI help now documents examples for every registered verb, with a regression test that detects drift. No machine-verifiable defect remains.
 
 ### Awaiting human judgment
-- [ ] Relecture : le groupement et le wording sont clairs
+- [ ] Proofreading: the grouping and the wording are clear
 
 
 **Verdict:** NO_GO

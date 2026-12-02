@@ -54,5 +54,5 @@ Test: `lyt init` in an empty folder → check that BOARD.md is gitignored from t
 
 ## Notes
 
-- Depends sur [`ISS-0079`](ISS-0079-gitignore-board-md.md) — l'ordre logique : on fixe d'abord lytos-cli, puis on garantit que les nouveaux repos héritent du fix.
-- **Cross-repo follow-up séparé** : si le repo `lytos-method` (github.com/getlytos/lytos-method) contient une documentation utilisateur de la convention BOARD.md, elle aussi mérite une note. Issue à ouvrir directement sur ce repo, hors scope ici (pas d'accès local lors de la rédaction de ce draft).
+- Depends on [`ISS-0079`](ISS-0079-gitignore-board-md.md) — the logical order: fix lytos-cli first, then make sure new repos inherit the fix.
+- **Cross-repo follow-up, separate**: if the `lytos-method` repo (github.com/getlytos/lytos-method) contains user documentation of the BOARD.md convention, it deserves a note too. An issue to open directly on that repo, out of scope here (no local access when this draft was written).
