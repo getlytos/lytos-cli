@@ -25,7 +25,7 @@ completed_at: 2026-06-14
 
 ## Context
 
-[`ISS-0079`](ISS-0079-gitignore-board-md.md) applies the [ADR-0010](https://github.com/getlytos/lytos-app/blob/main/.lytos/adr/ADR-0010-board-md-derived-artifact.md) decision to the lytos-cli repository itself. This issue propagates the decision to the **distributed scaffold**: the `method/` directory that `lyt init` copies from.
+[`ISS-0079`](ISS-0079-gitignore-board-md.md) applies the `lytos-app` ADR-0010 decision to the lytos-cli repository itself. This issue propagates the decision to the **distributed scaffold**: the `method/` directory that `lyt init` copies from.
 
 Today every new project created through `lyt init` gets `BOARD.md` tracked by default — and will therefore relive the same conflict pattern on its first multi-change PR. It would be a shame for a durable decision recorded in an ADR not to be baked into the default.
 

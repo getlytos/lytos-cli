@@ -25,7 +25,7 @@ completed_at: 2026-06-14
 
 ## Context
 
-Lytos-app documented and shipped [ADR-0010 — BOARD.md is a derived artifact](https://github.com/getlytos/lytos-app/blob/main/.lytos/adr/ADR-0010-board-md-derived-artifact.md) in response to the conflict pattern observed three times during the 2026-05-25 session (once on **this repository** — PR #22, schema v2).
+Lytos-app documented and shipped ADR-0010 — BOARD.md is a derived artifact (in the `lytos-app` repo) in response to the conflict pattern observed three times during the 2026-05-25 session (once on **this repository** — PR #22, schema v2).
 
 The same fix belongs here. `lyt board` keeps writing BOARD.md locally (terminal-friendly); it simply stops committing it.
 

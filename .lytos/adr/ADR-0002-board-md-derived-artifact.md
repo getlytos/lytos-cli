@@ -4,7 +4,7 @@ Date: 2026-06-13
 
 Status: Accepted
 
-> Mirrors [`lytos-app` ADR-0010](https://github.com/getlytos/lytos-app/blob/main/.lytos/adr/ADR-0010-board-md-derived-artifact.md).
+> Mirrors `lytos-app` ADR-0010 (the same decision, recorded in that repository).
 > Cross-repo ADRs stay local to each repo but reference each other so the
 > decision is auditable from either side.
 
