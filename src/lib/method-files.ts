@@ -85,3 +85,28 @@ export const UPGRADEABLE_FILES: readonly string[] = [
   "issue-board/templates/issue-task.md",
   "issue-board/templates/issue-epic.md",
 ];
+
+/**
+ * A method file whose name npm will not keep, and the name it ships under (ISS-0194).
+ *
+ * npm drops a file named `.gitignore` (or `.npmignore`) from every tarball, whatever the `files`
+ * field says. `method/.gitignore` therefore passed every test, which run on the checkout, and was
+ * missing from the published package: `lyt init` installed no `.lytos/.gitignore`, so the rule that
+ * keeps `6-private-notes/` out of Git did not exist for users.
+ *
+ * The file ships as `gitignore.template` and gets its real name when it is copied into a project.
+ * Everything else about it stays in terms of the real name (`.gitignore` in the lists above): this
+ * function is the one place that knows the shipped one, and a packaging test (which packs the
+ * tarball for real) fails if another such file ever appears under `method/`.
+ */
+const SHIPPED_AS: Readonly<Record<string, string>> = {
+  ".gitignore": "gitignore.template",
+};
+
+/** The path, relative to `method/`, under which a method file is shipped. */
+export function bundledName(relPath: string): string {
+  const slash = relPath.lastIndexOf("/");
+  const dir = slash === -1 ? "" : relPath.slice(0, slash + 1);
+  const base = slash === -1 ? relPath : relPath.slice(slash + 1);
+  return dir + (SHIPPED_AS[base] ?? base);
+}

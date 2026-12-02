@@ -40,7 +40,7 @@ import {
   notWrittenLine,
   printUpgradeSummary,
 } from "../lib/upgrade-library.js";
-import { UPGRADEABLE_FILES } from "../lib/method-files.js";
+import { bundledName, UPGRADEABLE_FILES } from "../lib/method-files.js";
 import { symlinkOnPath } from "../lib/safe-write.js";
 import {
   upgradeSkillPointers,
@@ -140,11 +140,18 @@ export const upgradeCommand = new Command("upgrade")
       // Nobody to answer? Then every replacement question is "no", said out loud.
       const canAsk = canPrompt(process.env, process.stdin.isTTY);
 
+      // A file this package is supposed to carry and does not is a broken package, not a file to
+      // skip: said out loud once the loop is done (ISS-0194).
+      const missingFromPackage: string[] = [];
+
       for (const relPath of UPGRADEABLE_FILES) {
         const localPath = join(lytosDir, relPath);
-        const bundledPath = join(METHOD_DIR, relPath);
+        const bundledPath = join(METHOD_DIR, bundledName(relPath));
 
-        if (!existsSync(bundledPath)) continue;
+        if (!existsSync(bundledPath)) {
+          missingFromPackage.push(relPath);
+          continue;
+        }
 
         // Never through a symbolic link: checked before existsSync, which
         // calls a dangling one "absent".
@@ -210,6 +217,14 @@ export const upgradeCommand = new Command("upgrade")
           console.error(`    ${dim("skipped")}`);
           skipped++;
         }
+      }
+
+      if (missingFromPackage.length > 0) {
+        error(
+          `This lytos-cli is incomplete: ${missingFromPackage.length} file(s) it should ship are missing from the package (${missingFromPackage.join(", ")}). Reinstall it: npm install -g lytos-cli@latest`
+        );
+        // Set, not thrown: the rest of the upgrade still runs, and the run still ends in failure.
+        process.exitCode = 2;
       }
 
       // Ensure every Kanban folder + its .gitkeep exist. Older projects
