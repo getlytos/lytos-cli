@@ -74,40 +74,40 @@ This is not about skipping discipline. It is about right-sizing the startup prot
 - Deeper cortex loading, project-specific rules, manual skill reads, and broad code exploration are now explicitly deferred for XS/light issues.
 - `method/skills/session-start.md`, `.lytos/skills/session-start.md`, and `README.md` were aligned on the same rule.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: NO_GO**
 
-L'audit de review donne un NO_GO. La règle existe bien dans `session-start.md`, mais la partie documentation annoncée n'est pas réellement alignée.
+The review audit returns a NO_GO. The rule exists in `session-start.md`, but the announced documentation part is not actually aligned.
 
-Ce qui ne va pas :
+What is wrong:
 
-- le README ne contient pas d'explication visible sur le lightweight startup path
-- aucune doc website ne décrit ce comportement ni sa rationale
-- l'issue affirme un alignement README qui n'est pas présent dans le dépôt audité
+- the README has no visible explanation of the lightweight startup path
+- no website doc describes this behavior or its rationale
+- the issue claims a README alignment that is not present in the audited repository
 
-Points à corriger :
+To fix:
 
-- documenter clairement le mode XS/light dans `README.md`
-- répliquer l'information dans `docs/fr/README.md` si le README reste la doc d'entrée
-- mettre à jour une page website qui décrit le startup flow ou le workflow global
-- préciser quand le chemin léger est permis et ce qui reste obligatoire
+- document the XS/light mode clearly in `README.md`
+- replicate the information in `docs/fr/README.md` if the README stays the entry-point doc
+- update a website page that describes the startup flow or the overall workflow
+- state when the lightweight path is allowed and what remains mandatory
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: NO_GO**
 
-La branche ajoute bien dans les README EN/FR une explication claire du mode `XS/light`, de ses garde-fous, et de la bascule obligatoire vers le mode standard dans les autres cas. En revanche, le ticket demandait aussi une mise à jour d'une doc publique décrivant le startup flow, et cette partie n'est pas livrée ici.
+The branch adds to the EN/FR READMEs a clear explanation of the `XS/light` mode, its guardrails, and the mandatory switch to standard mode in every other case. However, the ticket also asked for an update of a public doc describing the startup flow, and that part is not delivered here.
 
-Ce qui bloque :
+What blocks:
 
-- aucune page website décrivant le startup flow ou le workflow global n'est mise à jour
+- no website page describing the startup flow or the overall workflow is updated
 
-Points à corriger :
+To fix:
 
-- répliquer la règle dans une doc website publique sur le startup flow
-- vérifier que cette doc reprend bien la frontière `effort: XS` + `complexity: light`
-- rappeler explicitement ce qui reste obligatoire même en chemin léger
+- replicate the rule in a public website doc on the startup flow
+- check that this doc carries over the `effort: XS` + `complexity: light` boundary
+- state explicitly what remains mandatory even on the lightweight path
 
 ## Verification — 2026-04-22 (post-NO_GO)
 
@@ -126,19 +126,19 @@ The README EN/FR alignment shipped in this branch's earlier commit `2af0a4e` cov
 
 All DoD items remain ticked. Move to `4-review`.
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: GO**
 
-Points vérifiés :
+Points verified:
 
-- la règle de startup léger est explicitement bornée à `effort: XS` + `complexity: light`, avec fallback standard si un champ manque (`method/skills/session-start.md`, `.lytos/skills/session-start.md`)
-- la baseline de sécurité obligatoire reste inchangée même en mode léger (`manifest`, `MEMORY`, `default-rules`, `BOARD`, issue)
-- README EN/FR expose bien la distinction lightweight vs standard et la montée immédiate vers le mode standard si la tâche grossit
-- la doc publique website `method/skills` EN/FR reprend bien la même frontière et les mêmes garde-fous
+- the lightweight startup rule is explicitly bounded to `effort: XS` + `complexity: light`, with a fallback to standard when a field is missing (`method/skills/session-start.md`, `.lytos/skills/session-start.md`)
+- the mandatory safety baseline is unchanged even in lightweight mode (`manifest`, `MEMORY`, `default-rules`, `BOARD`, issue)
+- the EN/FR READMEs expose the lightweight vs standard distinction and the immediate upgrade to standard mode if the task grows
+- the public EN/FR website `method/skills` docs carry the same boundary and the same guardrails
 
-Validation :
+Validation:
 
-- revue documentaire croisée locale + website ; pas de surface logique supplémentaire à tester automatiquement dans le CLI
+- local and website documentation cross-review; no additional logic surface to test automatically in the CLI
 
-Pas de finding bloquant sur le diff audité.
+No blocking finding on the audited diff.

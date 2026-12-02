@@ -78,41 +78,41 @@ If `none` is in the list with other tools, treat it as a no-op for that slot (ge
 - **Non-goal**: we don't generate a `.claude/` directory or anything inside tool-owned dotfolders. Each tool's own settings stay untouched. Lytos only writes the **instruction file** each tool expects at the documented path.
 - **Follow-up candidate**: `lyt upgrade --add-tool <name>` to add a bridge to an existing install without re-running `lyt init`.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: NO_GO**
 
-L'audit de review donne un NO_GO. La mécanique CLI multi-tool fonctionne, mais la documentation promise n'est pas au niveau attendu.
+The review audit returns a NO_GO. The multi-tool CLI mechanics work, but the promised documentation is not up to the expected standard.
 
-Ce qui ne va pas :
+What is wrong:
 
-- `README.md` et `docs/fr/README.md` ne montrent pas d'exemple multi-tool ni `--all-tools`
-- les pages website `cli/init` EN/FR ne documentent pas le mode multi-tool
-- les pages website `cli/init` décrivent encore des options obsolètes, ce qui contredit le comportement réel
+- `README.md` and `docs/fr/README.md` show neither a multi-tool example nor `--all-tools`
+- the EN/FR website `cli/init` pages do not document multi-tool mode
+- the website `cli/init` pages still describe obsolete options, which contradicts the real behavior
 
-Points à corriger :
+To fix:
 
-- ajouter des exemples `--tool claude,cursor,copilot` et `--all-tools` dans les README EN/FR
-- mettre à jour `../lytos-website/src/content/docs/en/cli/init.md`
-- mettre à jour `../lytos-website/src/content/docs/fr/cli/init.md`
-- vérifier que la doc explique bien le comportement de `none` dans une liste mixte
+- add `--tool claude,cursor,copilot` and `--all-tools` examples to the EN/FR READMEs
+- update `../lytos-website/src/content/docs/en/cli/init.md`
+- update `../lytos-website/src/content/docs/fr/cli/init.md`
+- check that the docs explain the behavior of `none` in a mixed list
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: NO_GO**
 
-Les README EN/FR sont maintenant correctement réalignés : exemples multi-tool, `--all-tools`, comportement de `none` et erreur sur valeur inconnue y sont bien expliqués. En revanche, le DoD demande aussi une mise à jour de la doc website `/cli/init`, et cette partie n'est pas présente dans la branche auditée.
+The EN/FR READMEs are now correctly realigned: multi-tool examples, `--all-tools`, the behavior of `none` and the error on an unknown value are all explained. However, the DoD also asks for an update of the website `/cli/init` docs, and that part is not present in the audited branch.
 
-Ce qui bloque :
+What blocks:
 
-- la page website `cli/init` EN n'est pas mise à jour
-- la page website `cli/init` FR n'est pas mise à jour
+- the EN website `cli/init` page is not updated
+- the FR website `cli/init` page is not updated
 
-Points à corriger :
+To fix:
 
-- mettre à jour la doc website `cli/init` en EN
-- mettre à jour la doc website `cli/init` en FR
-- vérifier que le comportement `none` y est documenté comme dans les README
+- update the EN website `cli/init` docs
+- update the FR website `cli/init` docs
+- check that the `none` behavior is documented there as in the READMEs
 
 ## Verification — 2026-04-22 (post-NO_GO)
 
@@ -136,20 +136,20 @@ Re-checked the website pages and found the previous audit was incorrect — both
 
 All DoD items ticked. The issue moves to `4-review`; promotion to `5-done` is for `lyt close`.
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: GO**
 
-Points vérifiés :
+Points verified:
 
-- `--tool <tools>` accepte bien un CSV validé/dédupliqué, avec erreur claire sur valeur inconnue (`src/commands/init.ts`)
-- `--all-tools` génère bien les six bridges, et `none` reste un no-op en liste mixte (`src/commands/init.ts`, `src/lib/scaffold.ts`, `tests/commands/init.test.ts`)
-- le prompt interactif expose bien l'entrée "Multiple (CSV)" / "Plusieurs (CSV)" (`src/commands/init.ts`)
-- README EN/FR et doc website EN/FR `cli/init` documentent le cas équipe mixte, `--all-tools` et le comportement de `none`
+- `--tool <tools>` accepts a validated, deduplicated CSV, with a clear error on an unknown value (`src/commands/init.ts`)
+- `--all-tools` generates all six bridges, and `none` stays a no-op in a mixed list (`src/commands/init.ts`, `src/lib/scaffold.ts`, `tests/commands/init.test.ts`)
+- the interactive prompt exposes the "Multiple (CSV)" / "Plusieurs (CSV)" entry (`src/commands/init.ts`)
+- the EN/FR READMEs and the EN/FR website `cli/init` docs cover the mixed-team case, `--all-tools` and the behavior of `none`
 
-Validation locale :
+Local validation:
 
 - `npm run build`
 - `npx vitest run tests/commands/upgrade.test.ts tests/commands/archive.test.ts tests/commands/init.test.ts`
 
-Pas de finding bloquant sur le diff audité.
+No blocking finding on the audited diff.

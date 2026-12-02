@@ -84,15 +84,15 @@ What to do:
 - [x] Add a regression test in `tests/commands/upgrade.test.ts` covering a legacy project without `.lytos/.gitignore` and without `issue-board/6-private-notes/.gitkeep`. *(2 tests added in PR #3: `--force` recreation + `--dry-run` preview)*
 - [x] Re-validate that `lyt init` and `lyt upgrade` provide the same level of protection against accidental commits of private notes. *(manual check by reviewer after merge)*
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: GO**
 
-L'audit de review donne un GO.
+The review audit returns a GO.
 
-Points revérifiés :
+Points rechecked:
 
-- `method/.gitignore` est bien bundle puis copié dans `.lytos/.gitignore`
-- `lyt init` crée `issue-board/6-private-notes/.gitkeep`
-- `lyt upgrade` recrée maintenant les `.gitkeep` manquants pour les projets legacy
-- les régressions sont couvertes dans `tests/commands/init.test.ts` et `tests/commands/upgrade.test.ts`
+- `method/.gitignore` is bundled, then copied to `.lytos/.gitignore`
+- `lyt init` creates `issue-board/6-private-notes/.gitkeep`
+- `lyt upgrade` now recreates the missing `.gitkeep` files for legacy projects
+- the regressions are covered in `tests/commands/init.test.ts` and `tests/commands/upgrade.test.ts`

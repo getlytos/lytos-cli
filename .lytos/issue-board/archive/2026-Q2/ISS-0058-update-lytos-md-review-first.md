@@ -33,14 +33,14 @@ Apply a small documentation update to `method/LYTOS.md` and `.lytos/LYTOS.md` so
 - No code-path change in this issue; documentation-only alignment.
 - Bundled and local copies updated together.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: GO**
 
-L'audit de review donne un GO.
+The review audit returns a GO.
 
-Points revérifiés :
+Points rechecked:
 
-- `method/LYTOS.md` mentionne bien le flux `3-in-progress -> 4-review -> 5-done`
-- `method/LYTOS.md` mentionne la préservation par défaut des bridge files existants
-- `.lytos/LYTOS.md` est bien synchronisé avec la version bundle
+- `method/LYTOS.md` mentions the `3-in-progress -> 4-review -> 5-done` flow
+- `method/LYTOS.md` mentions the default preservation of existing bridge files
+- `.lytos/LYTOS.md` is in sync with the bundled version

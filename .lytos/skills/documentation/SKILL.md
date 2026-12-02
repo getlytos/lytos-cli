@@ -32,48 +32,48 @@ Every public function and method must be documented. The format depends on the l
 ### Examples by language
 
 ```python
-def calculer_ttc(prix_ht: float, taux_tva: float) -> float:
-    """Calcule le prix TTC à partir du prix HT et du taux de TVA.
+def price_with_tax(price_excl_tax: float, tax_rate: float) -> float:
+    """Calculate the price including tax from the price excluding tax and the tax rate.
 
     Args:
-        prix_ht: Le prix hors taxes en euros.
-        taux_tva: Le taux de TVA (ex: 0.20 pour 20%).
+        price_excl_tax: The price excluding tax, in euros.
+        tax_rate: The tax rate (e.g. 0.20 for 20%).
 
     Returns:
-        Le prix TTC arrondi à 2 décimales.
+        The price including tax, rounded to 2 decimal places.
 
     Raises:
-        ValueError: Si le prix HT est négatif.
+        ValueError: If the price excluding tax is negative.
     """
 ```
 
 ```javascript
 /**
- * Filtre les produits selon les critères donnés.
+ * Filter products according to the given criteria.
  *
- * @param {Product[]} produits - La liste complète des produits.
- * @param {FilterCriteria} criteres - Les critères de filtrage à appliquer.
- * @returns {Product[]} Les produits correspondant aux critères. Tableau vide si aucun résultat.
+ * @param {Product[]} products - The full list of products.
+ * @param {FilterCriteria} criteria - The filtering criteria to apply.
+ * @returns {Product[]} The products matching the criteria. Empty array if none match.
  */
-function filtrerProduits(produits, criteres) {
+function filterProducts(products, criteria) {
 ```
 
 ```go
-// CalculerTTC calcule le prix TTC à partir du prix HT et du taux de TVA.
-// Retourne une erreur si le prix HT est négatif.
-func CalculerTTC(prixHT, tauxTVA float64) (float64, error) {
+// PriceWithTax calculates the price including tax from the price excluding tax
+// and the tax rate. It returns an error if the price excluding tax is negative.
+func PriceWithTax(priceExclTax, taxRate float64) (float64, error) {
 ```
 
 ```php
 /**
- * Calcule le prix TTC à partir du prix HT et du taux de TVA.
+ * Calculate the price including tax from the price excluding tax and the tax rate.
  *
- * @param float $prixHT    Le prix hors taxes en euros.
- * @param float $tauxTVA   Le taux de TVA (ex: 0.20 pour 20%).
- * @return float Le prix TTC arrondi à 2 décimales.
- * @throws InvalidArgumentException Si le prix HT est négatif.
+ * @param float $priceExclTax  The price excluding tax, in euros.
+ * @param float $taxRate       The tax rate (e.g. 0.20 for 20%).
+ * @return float The price including tax, rounded to 2 decimal places.
+ * @throws InvalidArgumentException If the price excluding tax is negative.
  */
-public function calculerTTC(float $prixHT, float $tauxTVA): float
+public function priceWithTax(float $priceExclTax, float $taxRate): float
 ```
 
 ### Do not document
