@@ -382,6 +382,13 @@ export const initCommand = new Command("init")
     const cwd = process.cwd();
     const lytosDir = resolve(cwd, ".lytos");
 
+    // A question needs a person: a real terminal, outside CI, and no --yes. Anywhere else the
+    // answer is the default. Before ISS-0194 only the design question honoured this: a script or a
+    // CI job without --yes met "Language / Langue ?", nobody answered, and the command ended with
+    // nothing created and exit code 0.
+    const interactive =
+      !opts.yes && canPrompt(process.env, process.stdin.isTTY);
+
     // Refuse a bad --design before asking anything: nobody should answer four
     // questions to be told the fifth value was wrong.
     if (opts.design !== undefined) {
@@ -412,7 +419,7 @@ export const initCommand = new Command("init")
 
     // Get language (first — drives all subsequent prompts)
     let lang = opts.lang as Lang;
-    if (!lang && !opts.yes) {
+    if (!lang && interactive) {
       const choice = await promptChoice("Language / Langue ?", [
         { key: "1", label: "English" },
         { key: "2", label: "Français" },
@@ -423,7 +430,7 @@ export const initCommand = new Command("init")
 
     // Get profile
     let profile = opts.profile as Profile;
-    if (!profile && !opts.yes) {
+    if (!profile && interactive) {
       const choice = await promptChoice(
         lang === "fr"
           ? "Quel est ton niveau d'expérience ?"
@@ -447,7 +454,7 @@ export const initCommand = new Command("init")
 
     // Get project name
     let projectName = opts.name;
-    if (!projectName && !opts.yes) {
+    if (!projectName && interactive) {
       projectName = await prompt(
         lang === "fr" ? "Nom du projet" : "Project name",
         basename(cwd)
@@ -456,7 +463,7 @@ export const initCommand = new Command("init")
     projectName = projectName || basename(cwd);
 
     // Resolve AI tools. `--all-tools` wins if set; otherwise honor `--tool`
-    // (which accepts a CSV); otherwise ask interactively (unless `--yes`).
+    // (which accepts a CSV); otherwise ask, but only where a person can answer.
     let tools: LytosTool[] = [];
     if (opts.allTools) {
       tools = [...ALL_BRIDGE_TOOLS];
@@ -467,7 +474,7 @@ export const initCommand = new Command("init")
         error(e instanceof Error ? e.message : String(e));
         process.exit(2);
       }
-    } else if (!opts.yes) {
+    } else if (interactive) {
       const choice = await promptChoice(
         lang === "fr"
           ? "Quel outil IA utilises-tu ?"
@@ -527,7 +534,7 @@ export const initCommand = new Command("init")
     try {
       design = await resolveDesign({
         flag: opts.design,
-        interactive: !opts.yes && canPrompt(process.env, process.stdin.isTTY),
+        interactive,
         ask: (retry) =>
           prompt(
             lang === "fr"
@@ -575,6 +582,19 @@ export const initCommand = new Command("init")
     // Report
     for (const w of result.warnings) {
       warn(w);
+    }
+
+    // A package that lacks a file it is meant to carry is broken. Saying "N files created" after
+    // a warning about it, and exiting 0, is how 1.7.0 shipped without its .gitignore and nobody
+    // noticed (ISS-0194). Nothing is rolled back: what was written is valid, but the install is
+    // not complete, and the person has to know.
+    if (result.missingBundled.length > 0) {
+      error(
+        lang === "fr"
+          ? `Le paquet lytos-cli installé est incomplet : ${result.missingBundled.length} fichier(s) manquant(s) (${result.missingBundled.join(", ")}). L'installation de Lytos n'est pas terminée. Réinstalle-le : npm install -g lytos-cli@latest`
+          : `The installed lytos-cli package is incomplete: ${result.missingBundled.length} bundled file(s) missing (${result.missingBundled.join(", ")}). The Lytos install is not complete. Reinstall it: npm install -g lytos-cli@latest`
+      );
+      process.exit(2);
     }
 
     const summary =

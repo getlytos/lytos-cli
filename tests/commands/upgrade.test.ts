@@ -40,6 +40,23 @@ describe("lyt upgrade", () => {
     expect(result.stderr).toContain("No .lytos/");
   });
 
+  // ISS-0194: the bundled template is shipped as gitignore.template (npm drops any file named
+  // .gitignore), so `upgrade` must map the real name to it. Before, a project that lacked the file
+  // never received it, and nothing said so.
+  it("adds a missing .lytos/.gitignore to a project", () => {
+    fixture = createEmptyFixture();
+    run("init --yes", fixture.cwd);
+    const gitignore = join(fixture.cwd, ".lytos", ".gitignore");
+    unlinkSync(gitignore);
+
+    const result = run("upgrade", fixture.cwd);
+
+    expect(result.exitCode).toBe(0);
+    expect(result.stderr).toContain(".gitignore");
+    expect(existsSync(gitignore)).toBe(true);
+    expect(readFileSync(gitignore, "utf-8")).toContain("6-private-notes");
+  });
+
   it("reports all files up to date after fresh init", () => {
     fixture = createEmptyFixture();
     run("init --yes", fixture.cwd);

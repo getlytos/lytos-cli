@@ -627,6 +627,32 @@ describe("lytos init — the optional design answer (ISS-0158)", () => {
     expect(config(fixture.cwd)).toContain("design: none");
   });
 
+  // ISS-0194: before the fix, only the design question honoured "no terminal". A script that ran
+  // `lyt init` without --yes met "Language / Langue ?", nobody answered, and the command ended with
+  // nothing created and exit code 0.
+  it.each([
+    ["no terminal", {}],
+    ["CI", { CI: "true" }],
+  ])("asks nothing with %s and no flags: it uses the defaults and scaffolds", (_label, env) => {
+    fixture = createEmptyFixture();
+    const r = runNoTty("init", fixture.cwd, env as Record<string, string>);
+    expect(r.exitCode).toBe(0);
+    expect(r.stderr).not.toMatch(/Language \/ Langue|experience level|Project name|Which AI tool/);
+    expect(existsSync(join(fixture.cwd, ".lytos", "manifest.md"))).toBe(true);
+    expect(config(fixture.cwd)).toContain("language: en");
+    expect(config(fixture.cwd)).toContain("profile: developer");
+  });
+
+  it("announces the number of files it really created", () => {
+    fixture = createEmptyFixture();
+    const r = runNoTty(`init ${BASE}`, fixture.cwd);
+    expect(r.exitCode).toBe(0);
+    const announced = Number(/(\d+) files created/.exec(r.stderr + r.stdout)?.[1]);
+    const onDisk = (dir: string): number =>
+      readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? onDisk(join(dir, e.name)) : 1), 0);
+    expect(announced).toBe(onDisk(fixture.cwd));
+  });
+
   it("still honours --design with no terminal", () => {
     fixture = createEmptyFixture();
     expect(runNoTty(`init ${BASE} --design claude-design`, fixture.cwd, { CI: "true" }).exitCode).toBe(0);

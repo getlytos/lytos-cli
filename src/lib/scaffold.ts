@@ -25,6 +25,7 @@ import type { DetectedStack } from "./detect-stack.js";
 import { installPreCommitHook } from "./hooks.js";
 import { installMergeDriver } from "./merge-driver.js";
 import {
+  bundledName,
   DESIGN_EXCHANGES_FILES,
   QUALITY_LIBRARY_FILES,
 } from "./method-files.js";
@@ -154,10 +155,31 @@ export interface ScaffoldResult {
   filesCreated: string[];
   filesSkipped: string[];
   warnings: string[];
+  /**
+   * Files `init` had to ship that are not in the installed package (ISS-0194). A package that
+   * lacks a file it is supposed to carry is broken, not merely unlucky: the caller treats a
+   * non-empty list as a failure instead of a warning followed by a success line.
+   */
+  missingBundled: string[];
 }
 
+/** Read a method file from the package. `relativePath` is the name it has in a project. */
 function readBundled(relativePath: string): string {
-  return readFileSync(join(METHOD_DIR, relativePath), "utf-8");
+  return readFileSync(join(METHOD_DIR, bundledName(relativePath)), "utf-8");
+}
+
+/** Record a bundled file that could not be read; only a missing one means a broken package. */
+function noteUnreadable(
+  result: ScaffoldResult,
+  rel: string,
+  err: unknown
+): void {
+  result.warnings.push(
+    `Could not read bundled file ${rel}: ${err instanceof Error ? err.message : String(err)}`
+  );
+  if ((err as NodeJS.ErrnoException)?.code === "ENOENT") {
+    result.missingBundled.push(rel);
+  }
 }
 
 function ensureDir(dir: string, dryRun: boolean): void {
@@ -231,9 +253,7 @@ function writeDesignFile(
     try {
       writeFile(path, readBundled(rel), options.dryRun, result);
     } catch (err) {
-      result.warnings.push(
-        `Could not read bundled file ${rel}: ${err instanceof Error ? err.message : String(err)}`
-      );
+      noteUnreadable(result, rel, err);
     }
   }
 }
@@ -266,6 +286,7 @@ export function scaffold(options: ScaffoldOptions): ScaffoldResult {
     filesCreated: [],
     filesSkipped: [],
     warnings: [],
+    missingBundled: [],
   };
 
   const lytosDir = join(options.cwd, ".lytos");
@@ -359,9 +380,7 @@ export function scaffold(options: ScaffoldOptions): ScaffoldResult {
       const content = readBundled(file.remote);
       writeFile(join(lytosDir, file.local), content, options.dryRun, result);
     } catch (err) {
-      result.warnings.push(
-        `Could not read bundled file ${file.remote}: ${err instanceof Error ? err.message : String(err)}`
-      );
+      noteUnreadable(result, file.remote, err);
     }
   }
 
