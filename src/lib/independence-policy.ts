@@ -139,10 +139,7 @@ export function describeMinimum(minimum: Minimum): string {
  * (The packet adds `countersigned` once a valid countersignature is recorded.)
  */
 export type Standing =
-  | "meets"
-  | "below-warn"
-  | "needs-countersignature"
-  | "refused";
+  "meets" | "below-warn" | "needs-countersignature" | "refused";
 
 export interface Judgement {
   risk: RiskTier;

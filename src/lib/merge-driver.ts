@@ -19,11 +19,7 @@ export const GITATTRIBUTES_LINE = `.lytos/issue-board/**/*.md merge=${MERGE_DRIV
 export const MERGE_DRIVER_COMMAND = "npx lyt _merge-issue %O %A %B";
 
 export type MergeDriverInstallResult =
-  | "installed"
-  | "already"
-  | "no-git"
-  | "dry-run"
-  | "error";
+  "installed" | "already" | "no-git" | "dry-run" | "error";
 
 function isGitRepo(cwd: string): boolean {
   // A plain worktree has a .git directory; a linked worktree has a .git file.
