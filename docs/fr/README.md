@@ -258,7 +258,7 @@ Par défaut, `minimum` vaut `any`, `fresh-session` et `level-2`, et `below_minim
 
 Ce CLI est développé en utilisant Lytos lui-même. Le dossier `.lytos/` de ce dépôt contient le vrai manifest, le sprint, les issues et la mémoire — pas des templates. Chaque feature a été trackée comme une issue, démarrée avec `lyt start`, et fermée avec `lyt close`.
 
-[Voir le board →](../../.lytos/issue-board/BOARD.md)
+[Voir le board →](../../.lytos/issue-board/)
 
 ---
 
