@@ -6,15 +6,19 @@ priority: P2-normal
 effort: S
 complexity: standard
 domain: [method, docs]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: chore/ISS-0146-refresh-the-project-memory
 depends: []
 created: 2026-09-02
 schema_version: 2
 risk: low
-updated: 2026-09-02
+updated: 2026-12-03
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c47-5cb1-7052-bbbe-c94ac81eef94"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0146 — The one thing capping the health score is the one meant to carry what we learned
 
@@ -109,3 +113,25 @@ already says. And the entries are written as what an agent needs *before* readin
 checker's author needs to know `dodSection()` exists more than they need the history of why.
 
 The remaining item is yours: whether this is the memory you would want a session to open on.
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass: 394 tests across 31 files.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete.
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md).
+- [ ] Documentation aligned.
+
+### Notes
+
+[WARNING] `.lytos/memory/cortex/architecture.md:51`  
+The memory tells authors of new checkers to reuse three helpers, but `readySection()` and `withoutCode()` are private to their modules. They cannot be imported by a new checker as directed. The same reuse instruction appears in `.lytos/memory/cortex/bugs.md:21`. This undermines the memory’s stated purpose as guidance before reading code.
+
+The requested files were deleted, the remaining memory files contain entries, and the ADR links and statuses were checked. `lyt doctor` reported four stale-memory warnings using the archive’s preserved September timestamps; after refreshing those timestamps to simulate a fresh checkout, it reported zero warnings. This confirms the documented limitation of the mtime-based check rather than durable freshness.
+
+Typecheck and ESLint passed. The formatting check failed on three unchanged source files using installed Prettier 3.10.1; the branch lockfile specifies 3.8.3, so that result does not establish a branch regression. Coverage was not measured.
+
+### To fix before next review
+- [ ] Correct the helper guidance in `.lytos/memory/cortex/architecture.md` and `.lytos/memory/cortex/bugs.md` to reflect which helpers a new checker can actually reuse.
