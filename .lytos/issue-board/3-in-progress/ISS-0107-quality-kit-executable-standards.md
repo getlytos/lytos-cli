@@ -6,22 +6,22 @@ priority: P1-high
 effort: L
 complexity: heavy
 domain: [cli, method]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: feat/ISS-0107-enforce-the-stack-contract
 depends: []
 created: 2026-08-09
-updated: 2026-08-31
+updated: 2026-12-03
 schema_version: 2
 assignee: Claude
 started_at: 2026-08-09
 review: no-go
-review_at: 2026-08-31
+review_at: 2026-12-03
 reviewer: fredericgalline
 ai_reviewer:
-  model: gpt-5
-  session: codex-api
+  model: gpt-6.1-terra
+  session: "codex:01a23c45-03c4-7452-921d-59821a2a1b00"
   prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0107 — Make Pillar 3 (Standards) executable
@@ -289,3 +289,35 @@ what changed is that the fiche stops promising more than the tool delivers.
 `npm audit --omit=dev --audit-level=high`, which is what the `deps-audit` row binds since
 ISS-0136, reports **0 vulnerabilities**. The five high advisories the audit cited are dev-toolchain
 only; they are ISS-0143, with the cost of fixing them measured there.
+
+## Re-audit by Codex — 2026-12-03
+
+Codex (`gpt-6.1-terra`, session `codex:01a23c45-03c4-7452-921d-59821a2a1b00`) re-audited this card from `lyt review ISS-0107 --export`. The verdict was landed with `lyt review --verdict no-go`. The block below could not be landed with `--accept`, because the card already holds an audit and `--overwrite` would garble it (ISS-0203), so it is kept here with its headings one level down.
+
+
+**Verdict:** NO_GO
+
+#### Checks
+- [x] Tests pass (371)
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+#### Notes
+
+[CRITICAL] `src/lib/quality.ts:181-182` treats a missing stack contract as valid. When `kit.md` exists but `stack.md` does not, `lyt doctor` gives no finding for the missing contract, and `unlistedDependencies()` also skips the allow-list check. The promised presence and coherence check is incomplete.
+
+[CRITICAL] `src/lib/doctor.ts:571-580` reports an unlisted runtime dependency only as a warning; `src/commands/doctor.ts:138-140` exits nonzero only for errors. The documented dependency gate therefore does not fail on an unlisted dependency, and adding a dependency to the allow-list requires no ADR evidence. This leaves the stack-contract enforcement promised by the issue incomplete.
+
+[CRITICAL] `.lytos/quality/kit.md:14-18` labels prose descriptions as machine gates, while `method/quality/kit.md:22-33` supplies placeholders for the promised reproducibility, performance, observability, compatibility and documentation checkers. These rows do not provide executable checks. The versioned reviewer rubric promised by the issue is also absent from the shipped quality directory.
+
+[WARNING] `src/lib/quality.ts` is 366 lines, exceeding the 300-line file limit. The changed `checkQualityKit` function in `src/lib/doctor.ts:521-617` also exceeds the 50-line maximum.
+
+Typecheck and lint passed. `npm run format:check` failed on three source files; the installed Prettier version is 3.10.1 while the branch lockfile pins 3.8.3, so that result does not establish whether the locked gate fails. The dependency audit could not be rerun without network access.
+
+#### To fix before next review
+- [ ] Report a missing `stack.md` and cover that case through `lyt doctor`.
+- [ ] Make the dependency check fail for unlisted runtime dependencies and enforce the documented ADR requirement, with regression tests.
+- [ ] Provide executable bindings for the promised machine-checkable dimensions and ship the versioned reviewer rubric, or explicitly revise the issue’s deliverables and classifications.
+- [ ] Bring the changed code within the file and function size limits, or document an explicit justification.
+- [ ] Rerun the mandatory format and dependency-audit gates with the branch’s locked dependencies and record their results.
