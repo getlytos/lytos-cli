@@ -6,22 +6,22 @@ priority: P2-normal
 effort: M
 complexity: standard
 domain: [cli, docs, app]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: chore/ISS-0124-journal-speaks-one-language
 depends: []
 created: 2026-08-09
-updated: 2026-09-01
+updated: 2026-12-03
 schema_version: 2
 assignee: Claude
 started_at: 2026-08-10
 review: no-go
-review_at: 2026-08-31
+review_at: 2026-12-03
 reviewer: fredericgalline
 ai_reviewer:
-  model: gpt-5
-  session: codex-api
+  model: gpt-6.1-terra
+  session: "codex:01a23c48-3e80-77e3-9c5c-06a5d8ef2c0f"
   prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0124 — The project's narrative, derived instead of written
@@ -309,3 +309,33 @@ was invisible until an artifact was produced and re-read. Shipping the file is w
 resolvable, and therefore checkable.
 
 393 tests green; doctor back to 0 errors.
+
+## Re-audit by Codex — 2026-12-03
+
+Codex (`gpt-6.1-terra`, session `codex:01a23c48-3e80-77e3-9c5c-06a5d8ef2c0f`) re-audited this card from `lyt review ISS-0124 --export`. The verdict was landed with `lyt review --verdict no-go`. The block below could not be landed with `--accept`, because the card already holds an audit and `--overwrite` would garble it (ISS-0203), so it is kept here with its headings one level down.
+
+
+**Verdict:** NO_GO
+
+#### Checks
+- [x] Tests pass (394 tests)
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+#### Notes
+[CRITICAL] `src/lib/journal.ts:97` truncates sentences longer than 160 characters, so entries can still end mid-sentence despite the one-sentence *why* requirement. On the audited tree, the generated entries for ISS-0095, ISS-0096 and ISS-0097 demonstrate this.
+
+[CRITICAL] `method/.gitignore` contains the `JOURNAL.md` rule, but the npm package omits that file. `npm pack --dry-run` listed no gitignore file, while `src/lib/scaffold.ts:72` expects to read it from the bundle. A project initialized from that package therefore does not receive the promised ignore rule.
+
+[WARNING] `src/lib/journal.ts:112` and `src/lib/journal.ts:185` produce detail links relative to `.lytos/`. They resolve in `.lytos/JOURNAL.md`, but the default Markdown printed from the project root points at `issue-board/...`, where the fiches do not exist. The JSON link has the same base ambiguity for an App consumer.
+
+The mandatory format gate failed on `src/lib/merge-driver.ts`, `src/lib/next.ts` and `src/lib/scaffold.ts` with the installed dependencies. Typecheck and ESLint passed; the offline production dependency audit reported zero vulnerabilities. The test run used the installed dependencies and passed 394 tests.
+
+The fiche’s `branch:` field is stale: the audit used `origin/chore/ISS-0146-refresh-the-project-memory`, which contains `4690fac`. This is board hygiene and is not the reason for the verdict.
+
+#### To fix before next review
+- [ ] Ensure the extracted *why* satisfies the one-sentence requirement for long sentences, with a regression case.
+- [ ] Ensure the published package lets `lyt init` install the `JOURNAL.md` ignore rule, and verify the packaged installation.
+- [ ] Make detail links usable from the default Markdown output and define a usable link base for JSON consumers.
+- [ ] Make the mandatory format gate pass on the audit target.

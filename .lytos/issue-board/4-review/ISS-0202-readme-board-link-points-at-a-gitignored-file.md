@@ -15,6 +15,10 @@ schema_version: 2
 risk: low
 assignee: fredericgalline
 updated: 2026-12-03
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c3c-10d0-7713-96b2-b8e5d7cb180f"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0202 — The README board link points at a gitignored file
 
@@ -44,3 +48,16 @@ board and its stages, above the stage folders.
 
 - [x] Both READMEs link to `.lytos/issue-board/`, which exists on `main` — verify: auto
 - [x] A link check of `README.md` and `docs/fr/README.md` finds no broken relative link — verify: auto
+
+## Audit — 2026-12-03
+
+**Verdict:** GO
+
+### Checks
+- [ ] Tests pass — not run; dependencies are not installed.
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [x] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+The findings apply to the current working tree at HEAD, not to a declared implementation branch. The two links at `README.md:279` and `docs/fr/README.md:261` resolve to `.lytos/issue-board/`; its README exists on local `main`. A local check found no missing relative file links or in-page anchors in either README. The change is limited to documentation links; the test suite was not run.

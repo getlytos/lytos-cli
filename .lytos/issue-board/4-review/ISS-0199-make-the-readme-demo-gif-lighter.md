@@ -16,6 +16,10 @@ risk: low
 assignee: fredericgalline
 updated: 2026-12-03
 started_at: 2026-12-03
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c3d-a2a4-76b3-9347-4f921f887570"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0199 — Make the README demo GIF lighter
 
@@ -79,3 +83,18 @@ to the next.
 - CI: `ci (22)` and `ci (24)` passed on #104, merged as cf97bca. `raw.githubusercontent.com` then
   served the 2,993,627-byte file from `main`.
 - Human item: the maintainer approved the lighter demo on 2026-12-03, after the merge.
+
+## Audit — 2026-12-03
+
+**Verdict:** GO
+
+### Checks
+- [ ] Tests pass (not run independently; the issue records passing CI on Node 22 and 24)
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [x] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree, including HEAD at `2074bb0`; ISS-0199 declares no implementation branch. The recorded CI result and maintainer approval were not independently checked against GitHub because external access was prohibited.
+
+`docs/screenshots/lytos.gif` is 2,993,627 bytes, below half the previous 6,219,276 bytes, and its frame delays total 41.70 seconds. In the inspected full-size frame, terminal and chat text remained readable. Both READMEs retain the correct image path. No production code was changed.

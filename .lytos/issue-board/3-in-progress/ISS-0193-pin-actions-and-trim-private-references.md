@@ -8,14 +8,18 @@ complexity: standard
 domain: [ci, security]
 skill: security
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: []
 created: 2026-12-02
 schema_version: 2
 risk: medium
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-c90b-7230-aa47-44f71c4fdff9"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0193 — Pin the workflow actions to commits and trim references to private repos
 
@@ -67,3 +71,24 @@ with plain text, and strip the local absolute path.
 - [x] No tracked file contains the maintainer's absolute home path (grep on the account name) — verify: auto
 - [x] `npm run format:check`, `lint`, `typecheck`, `secrets:scan`, `build` and `test` pass — verify: auto
 - [ ] The CI check passes on the pull request with the pinned actions — verify: auto
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass: 73 files and 1,517 tests passed locally.
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [x] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+### Notes
+This audit applies to the current working tree at HEAD `2074bb0`; the issue declares no implementation branch.
+
+Format, lint, typecheck, secrets scan and build passed locally. The supplied GitHub evidence shows successful Node 22 and 24 CI checks on PR #93, whose merge commit matches the supplied implementation diff. The workflow pins and removal of the specified private links and home path are present. The original `v4` tag targets could not be independently checked without network access.
+
+[WARNING] `.github/dependabot.yml:30`  
+The npm configuration has separate production and development groups. When both have updates, Dependabot can open two npm PRs, contrary to the issue’s stated one grouped monthly PR per ecosystem and the file’s own comment at line 3.
+
+### To fix before next review
+- [ ] Configure npm version updates to use one group per ecosystem as specified, and keep the configuration comment aligned with the resulting behavior.

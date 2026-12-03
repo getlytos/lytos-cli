@@ -58,10 +58,17 @@ describe("ADR-0010 — Known limits", () => {
 });
 
 describe("ISS-0166 — the Definition-of-Done item", () => {
-  const dod = (): string[] =>
-    card("ISS-0166")
-      .split("\n")
+  // Only the lines of the "Definition of done" section: an audit block appended
+  // to the card has checklist lines of its own, and they are not DoD items.
+  const dod = (): string[] => {
+    const lines = card("ISS-0166").split("\n");
+    const start = lines.findIndex((line) => /^##\s+Definition of done\s*$/i.test(line));
+    expect(start).toBeGreaterThanOrEqual(0);
+    const end = lines.findIndex((line, i) => i > start && /^##\s/.test(line));
+    return lines
+      .slice(start + 1, end === -1 ? undefined : end)
       .filter((line) => line.startsWith("- ["));
+  };
 
   it("no longer claims the rule cannot be bypassed by editing a field", () => {
     expect(card("ISS-0166")).not.toContain("cannot be bypassed by editing a field");

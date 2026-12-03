@@ -6,17 +6,21 @@ priority: P1-high
 effort: S
 complexity: standard
 domain: [cli, method]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
-branch: 
+status: 3-in-progress
+branch: ""
 depends: []
 created: 2026-08-31
 schema_version: 2
 risk: low
-updated: 2026-08-31
+updated: 2026-12-03
 assignee: fredericgalline
 started_at: 2026-08-31
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-78c9-7771-90cc-a0462f664092"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0144 — Five fiches returned in one round for a field, not for a defect
 
@@ -157,3 +161,33 @@ Two regressions in `tests/commands/review.test.ts`, built on the two real shapes
 The remaining item is human by design: whether the distinction is phrased clearly enough that an
 auditor acts on it. The evidence for that arrives the next time a fiche goes stale — which, given
 that this issue argues the field cannot stay accurate, will not take long.
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass — `npm test` reported 1 failure and 1,516 passes; the failure was a timeout in `tests/commands/skill-pointers.test.ts:160`. A reduced-worker rerun was interrupted before completion.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+The issue declares no `branch:`. These findings apply to the current working tree at HEAD `2074bb0`, not to a declared implementation branch.
+
+The new wording covers both reachable and unreachable substitute refs. Lint, typecheck, formatting, and secrets scan passed.
+
+[CRITICAL] `src/lib/review.ts:407`  
+A declared branch that exists neither locally nor on origin is classified as `contained`; `src/lib/review.ts:476` then directs the auditor to check it out without reporting it as a defect. This violates the issue’s explicit constraint. The issue also says not to change `auditTarget()` classification, so those requirements need reconciliation.
+
+[WARNING] `tests/commands/review.test.ts:944`  
+The promised regression uses two branches, but neither is merged: the fixture returns to `main` at line 964 without a merge. It therefore does not exercise the specified merged-branch shape.
+
+[WARNING] `src/lib/review.ts:467`  
+The changed `renderWhereToAudit()` exceeds the 50-line function limit. The file also exceeds the 300-line limit; that file-size issue predates this change.
+
+### To fix before next review
+- [ ] Reconcile the missing-branch constraint with the restriction on `auditTarget()` and ensure an auditor is told when the declared branch exists nowhere.
+- [ ] Add the promised regression with the delivery and response branches merged, while retaining coverage of the no-substitute case.
+- [ ] Address or explicitly justify the function and file-size rule violations.
+- [ ] Obtain a passing full test run and investigate the timeout if it recurs.

@@ -8,14 +8,18 @@ complexity: standard
 domain: [docs, method]
 skill: documentation
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: []
 created: 2026-12-02
 schema_version: 2
 risk: low
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c46-f602-72d1-bb21-0b78df9384a0"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0195 — Translate the French still left in public English-facing files
 
@@ -90,3 +94,30 @@ headings, the code and the links.
 - [ ] Every French hit left by the final scan is intentional French, quoted subject matter, or a false positive — verify: human
 - [ ] The translations keep the meaning of the originals and read as natural English — verify: human
 - [ ] The CI check passes on the pull request — verify: auto
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass: 73 files and 1,517 tests passed.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+### Notes
+This audit applies to the current working tree at HEAD `2074bb0`; the issue declares no implementation branch.
+
+[WARNING] `.lytos/issue-board/5-done/ISS-0079-gitignore-board-md.md:64`  
+The note still says “changement mécanique.” It is ordinary French prose, so the auto item requiring the listed done issues to contain no French outside quoted subject matter is not satisfied.
+
+[WARNING] `.lytos/skills/documentation/SKILL.md:58` and `method/skills/documentation/SKILL.md:58`  
+The issue’s Ready section specifies a price including and excluding tax example in all four languages. The JavaScript example remains a product filter. This also conflicts with the instruction to keep the code’s meaning, so the intended resolution needs clarification.
+
+The two skill copies are identical. The Python generator byte-compiles, and comparing its output with the pre-change version on this board showed only translated text changes. Existing touched issue frontmatter was unchanged in the implementation commit. Format, lint, typecheck, secrets scan and build passed. Local `lyt lint` reported one missing-board error, matching the baseline error described in the implementation record. The supplied PR evidence reports successful Node 22 and 24 CI checks.
+
+The two human-verification items remain open; they are not grounds for this verdict.
+
+### To fix before next review
+- [ ] Translate the remaining French prose in `ISS-0079`.
+- [ ] Resolve the JavaScript example against the four-language price-example requirement, then keep both documentation-skill copies aligned.

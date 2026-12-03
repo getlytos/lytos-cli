@@ -8,18 +8,22 @@ complexity: standard
 domain: [cli, ci]
 skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: chore/ISS-0143-refresh-dev-dependencies
 depends: [ISS-0142]
 created: 2026-08-31
 schema_version: 2
 risk: low
 assignee: fredericgalline
-updated: 2026-11-28
+updated: 2026-12-03
 started_at: 2026-11-28
 ai_implementer:
   model: claude-sonnet-5-5
 skills_used: [git-workflow, security]
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-40c0-7371-a478-7d2b1371ae2d"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0143 — Clear the 25 Dependabot alerts on the dev toolchain
 
@@ -152,3 +156,25 @@ second push: another CI run, or a head with no checks.
   lost or has gone stale.
 - Worth watching at review time: a dev-toolchain refresh is where a supply-chain compromise would
   arrive. 137 moving packages is precisely the diff nobody reads.
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass — the fiche reports 1,415 tests passing on Node 22; the exported work cannot be tested as a complete tree.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+[CRITICAL] .lytos/issue-board/4-review/ISS-0143-refresh-dev-dependencies.md:12  
+The declared branch does not contain `fdba4db`, and no repository ref contains every commit included in the exported diff. The fiche therefore points to an incomplete audit target. This does not establish that the dependency fix is absent, but it prevents verification of the work as exported.
+
+The fiche reports successful local checks, a byte-for-byte build comparison, and no matching vulnerable ranges. These claims could not be independently verified against a complete exported tree. CI success on both Node 22 and 24 is also unproven in the supplied evidence; the fiche says Node 24 was left to CI.
+
+`CONTRIBUTING.md:24` documents the build tool’s Node requirements shown in the lockfile.
+
+### To fix before next review
+- [ ] Make the complete work available under a single auditable ref and update the fiche’s `branch:` field to identify it accurately.
+- [ ] Provide passing CI results for Node 22 and 24 on the complete review target, then verify the remaining machine gates against that target.
