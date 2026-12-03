@@ -118,44 +118,44 @@ This change lives in `lytos-method` (where the hook is installed), not in `lytos
 - **Backwards compatibility.** Some users currently rely on `lyt board` archiving. Communicate the change in the release notes — and document the equivalent: `lyt board && lyt archive --all` reproduces the old behavior.
 - **Trigger for this issue:** archival behavior surfaced as a friction during the 2026-04-21 conversation about home page restructuring. See the post-task feedback in MEMORY (when added) for the original framing.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: NO_GO**
 
-L'audit de review donne un NO_GO. La base CLI existe, mais plusieurs critères explicites de la feature ne sont pas terminés.
+The review audit returns a NO_GO. The CLI foundation exists, but several explicit criteria of the feature are not finished.
 
-Ce qui ne va pas :
+What is wrong:
 
-- `lyt archive` ne régénère pas `BOARD.md` après archivage ; il demande encore de lancer `lyt board` manuellement
-- `README.md` et `docs/fr/README.md` ne listent pas `lyt archive`
-- la doc website n'a ni page `cli/archive`, ni entrée de sidebar, ni mise à jour de `cli/overview`
-- `method/issue-board` ne documente pas encore le passage manuel vers l'archive
-- le hook git n'autorise pas le cas "archive-only" et aucun follow-up dédié n'a été ouvert ici
+- `lyt archive` does not regenerate `BOARD.md` after archiving; it still asks the user to run `lyt board` manually
+- `README.md` and `docs/fr/README.md` do not list `lyt archive`
+- the website docs have no `cli/archive` page, no sidebar entry, and no update to `cli/overview`
+- `method/issue-board` does not yet document the manual move to the archive
+- the git hook does not allow the "archive-only" case and no dedicated follow-up has been opened here
 
-Points à corriger :
+To fix:
 
-- faire régénérer `BOARD.md` automatiquement par `lyt archive`
-- ajouter `lyt archive` à la doc CLI locale et website
-- créer les pages `cli/archive` EN/FR et l'entrée `astro.config.mjs`
-- mettre à jour `method/issue-board` pour documenter `5-done -> archive`
-- traiter le hook archive-only dans le bon repo, ou ouvrir l'issue de suivi explicitement
+- make `lyt archive` regenerate `BOARD.md` automatically
+- add `lyt archive` to the local CLI docs and the website
+- create the EN/FR `cli/archive` pages and the `astro.config.mjs` entry
+- update `method/issue-board` to document `5-done -> archive`
+- handle the archive-only hook in the right repo, or open the follow-up issue explicitly
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: NO_GO**
 
-La branche corrige bien le point principal du précédent audit : `lyt archive` régénère maintenant `BOARD.md` automatiquement, et les README locale EN/FR listent la commande. En revanche, une partie explicite du DoD reste non livrée hors du repo CLI lui-même.
+The branch fixes the main point of the previous audit: `lyt archive` now regenerates `BOARD.md` automatically, and the local EN/FR READMEs list the command. However, an explicit part of the DoD remains undelivered outside the CLI repo itself.
 
-Ce qui bloque :
+What blocks:
 
-- la doc website `cli/overview`, `cli/archive`, `method/issue-board` et la sidebar ne sont toujours pas mises à jour
-- le point hook git "archive-only" dans `lytos-method` n'est ni livré ici, ni remplacé par un follow-up clairement ouvert
+- the website docs `cli/overview`, `cli/archive`, `method/issue-board` and the sidebar are still not updated
+- the "archive-only" git hook item in `lytos-method` is neither delivered here nor replaced by a clearly opened follow-up
 
-Points à corriger :
+To fix:
 
-- livrer les mises à jour website promises pour `lyt archive`
-- documenter le passage `5-done -> archive` dans la doc méthode publique
-- traiter le hook dans `lytos-method`, ou ouvrir et référencer explicitement l'issue de suivi
+- deliver the promised website updates for `lyt archive`
+- document the `5-done -> archive` step in the public method docs
+- handle the hook in `lytos-method`, or open and explicitly reference the follow-up issue
 
 ## Verification — 2026-04-22 (post-NO_GO finalization)
 
@@ -191,20 +191,20 @@ Fix in this branch:
 - Updated `tests/commands/board.test.ts` JSON-columns assertion from 5 → 6 to match the new pipeline length.
 - Full suite green: `124 passed`.
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: GO**
 
-Points vérifiés :
+Points verified:
 
-- `lyt board` ne déclenche plus d'archive implicite ; il se contente de régénérer `BOARD.md` (`src/commands/board.ts`, `tests/commands/archive.test.ts`)
-- `lyt archive` couvre bien seuil par défaut 7 jours, `--older-than`, `--all`, `--dry-run`, et recalcule `BOARD.md` après déplacement (`src/commands/archive.ts`, `src/lib/board-generator.ts`, `tests/commands/archive.test.ts`)
-- le board conserve désormais explicitement la colonne `5-done` et affiche les issues en fenêtre de rétention (`src/lib/board-generator.ts`, `tests/commands/archive.test.ts`, `tests/commands/board.test.ts`)
-- les docs website EN/FR `cli/archive`, `cli/overview`, `method/issue-board` et la sidebar sont présentes ; le suivi hook côté `lytos-method` existe bien via `ISS-0021`
+- `lyt board` no longer triggers an implicit archive; it only regenerates `BOARD.md` (`src/commands/board.ts`, `tests/commands/archive.test.ts`)
+- `lyt archive` covers the 7-day default threshold, `--older-than`, `--all` and `--dry-run`, and regenerates `BOARD.md` after the move (`src/commands/archive.ts`, `src/lib/board-generator.ts`, `tests/commands/archive.test.ts`)
+- the board now explicitly keeps the `5-done` column and shows the issues still inside the retention window (`src/lib/board-generator.ts`, `tests/commands/archive.test.ts`, `tests/commands/board.test.ts`)
+- the EN/FR website docs `cli/archive`, `cli/overview`, `method/issue-board` and the sidebar are present; the hook follow-up on the `lytos-method` side exists as `ISS-0021`
 
-Validation locale :
+Local validation:
 
 - `npm run build`
 - `npx vitest run tests/commands/upgrade.test.ts tests/commands/archive.test.ts tests/commands/init.test.ts`
 
-Pas de finding bloquant sur le diff audité.
+No blocking finding on the audited diff.

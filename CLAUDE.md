@@ -49,11 +49,11 @@ Claude Code also lists them as `lytos-<name>`, through the pointers in `.claude/
 - At end of task: update frontmatter, move the issue file, update BOARD.md
 - Every commit references its issue: `Refs: ISS-XXXX`
 
-## Sessions cloud / mobile (Claude Code web)
+## Cloud / mobile sessions (Claude Code web)
 
-Une session lancée depuis le cloud/mobile travaille sur **une seule branche auto-nommée** (`claude/<slug>-<id>`) — son unité de travail est la session, pas l'issue. C'est incompatible avec « une branche par issue ». Dans ce mode :
+A session launched from the cloud or mobile works on **a single auto-named branch** (`claude/<slug>-<id>`) — its unit of work is the session, not the issue. That is incompatible with "one branch per issue". In this mode:
 
-- garde **un commit par issue** avec un trailer `Refs: ISS-XXXX` ;
-- **déplace les issues dans le board** et synchronise leur `status` comme d'habitude ;
-- à la fin, l'humain **atterrit la branche en un PR de sprint** (exception assumée) **ou** la re-découpe en PR par issue ;
-- n'invente pas de branches `type/ISS-XXXX` que la plateforme t'empêche de créer — assume la branche unique et documente-le.
+- keep **one commit per issue** with a `Refs: ISS-XXXX` trailer;
+- **move the issues on the board** and keep their `status` in sync as usual;
+- at the end, the human **lands the branch as one sprint PR** (a deliberate exception) **or** splits it back into one PR per issue;
+- do not invent `type/ISS-XXXX` branches that the platform prevents you from creating — accept the single branch and document it.

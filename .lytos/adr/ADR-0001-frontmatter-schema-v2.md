@@ -161,6 +161,6 @@ Each phase ships independently. The product remains usable at every step.
 
 ---
 
-## Status long terme
+## Long-term status
 
-Cette ADR est durable. Toute évolution du schéma (v3, v4, ...) repasse par un ADR explicite. Le frontmatter est le **journal de bord auditable** du projet — pas un formulaire qui dérive au gré des envies.
+This ADR is durable. Any change to the schema (v3, v4, ...) goes back through an explicit ADR. The frontmatter is the project's **auditable logbook** — not a form that drifts on a whim.

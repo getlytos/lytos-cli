@@ -40,18 +40,18 @@ record.
 
 Three entries at the right register, from the week of 2026-08-12 — this is the spec:
 
-> **ISS-0107** — On a relié chaque critère de « tâche terminée » au contrôle automatique qui le
-> vérifie : plus de case cochée à la main sans preuve derrière. La revue a aussi révélé qu'une
-> vérification importante manquait — celle qui empêche un mot de passe de se retrouver dans le
-> code — elle a été remise en place.
+> **ISS-0107** — Every criterion for a task being "done" is now tied to the automatic check that
+> verifies it: no more boxes ticked by hand with no proof behind them. The review also revealed that an
+> important check was missing — the one that stops a password from ending up in the
+> code — and it has been put back in place.
 
-> **ISS-0115** — Une tâche ne peut plus démarrer tant qu'on n'a pas écrit ce qu'elle *ne* couvre
-> *pas*. Ça évite de lancer un travail mal cadré et de s'en apercevoir trop tard.
+> **ISS-0115** — A task can no longer start until someone has written what it does *not*
+> cover. That avoids launching badly scoped work and noticing it too late.
 
-> **ISS-0124** — Le journal affichait des résumés coupés au milieu d'une phrase, donc illisibles.
-> Réparé.
+> **ISS-0124** — The journal showed summaries cut off in the middle of a sentence, so they were unreadable.
+> Fixed.
 
-(Written in French here because they quote the field conversation. The rendered journal follows
+(Translated from the French of the field conversation they quote. The rendered journal follows
 the repo's language rule; see out-of-scope on ISS-0126.)
 
 **One tension, resolved.** The ask contains two readers: a personal notebook (allusive — you are
@@ -133,9 +133,9 @@ if steps 1–4 grow, split this out rather than let the issue sprawl.
 ## Notes
 
 - Field origin: Frédéric, 2026-08-12, across the design conversation. His words for the target:
-  *"le chef de service qui n'est pas un développeur et qui veut comprendre l'avancement du projet
-  doit comprendre"*, and for the register: *"comme un compte rendu de réunion... un petit carnet
-  pour noter ses pensées"*.
+  *"the service head who is not a developer and wants to understand how the project is progressing
+  must understand"*, and for the register: *"like meeting minutes... a little notebook
+  for jotting down one's thoughts"* (translated from the French).
 - **The human validation is load-bearing, not ceremonial.** An agent that has just spent two hours
   inside the code drifts back to jargon by default — everything it has just read is technical.
   Nothing in a schema prevents that. The person reading at `close` *is* the check, which is why

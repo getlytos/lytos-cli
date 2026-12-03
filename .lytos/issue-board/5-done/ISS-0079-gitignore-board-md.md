@@ -52,13 +52,13 @@ An exact tracing of lytos-app's ADR-0010:
 ## Relevant files
 
 - `.gitignore`
-- `.lytos/issue-board/BOARD.md` (à délister)
-- `.lytos/issue-board/README.md` (nouveau)
-- `.lytos/adr/ADR-0002-…` (potentiellement nouveau)
-- `tests/commands/board.test.ts` (review pour s'assurer qu'aucun test ne dépend de BOARD.md trackée)
+- `.lytos/issue-board/BOARD.md` (to be untracked)
+- `.lytos/issue-board/README.md` (new)
+- `.lytos/adr/ADR-0002-…` (possibly new)
+- `tests/commands/board.test.ts` (review to make sure no test depends on a tracked BOARD.md)
 
 ## Notes
 
-- **Coordination** : à livrer en synergie avec [`ISS-0080`](ISS-0080-method-scaffold-gitignore-board-md.md) qui met à jour `method/` pour que les nouveaux repos initiés via `lyt init` héritent du fix.
-- **Coût** : visite GitHub directe sur le repo lytos-cli ne montre plus de board pré-rendu. Le README compense.
+- **Coordination**: to be delivered together with [`ISS-0080`](ISS-0080-method-scaffold-gitignore-board-md.md), which updates `method/` so that new repos initialized with `lyt init` inherit the fix.
+- **Cost**: browsing the lytos-cli repo directly on GitHub no longer shows a pre-rendered board. The README makes up for it.
 - **Effort XS** : changement mécanique, < 30 minutes.

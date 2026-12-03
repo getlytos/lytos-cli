@@ -82,33 +82,33 @@ The desired behavior is not "never touch bridges again". It is "preserve user-au
   - nested bridge preservation (`.github/copilot-instructions.md`)
 - Full test suite green at review handoff: `112/112`.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: NO_GO**
 
-L'audit de review donne un NO_GO. Le comportement CLI et les tests sont bons, mais la documentation livrée n'explique pas encore la politique de préservation comme demandé.
+The review audit returns a NO_GO. The CLI behavior and the tests are fine, but the delivered documentation does not yet explain the preservation policy as requested.
 
-Ce qui ne va pas :
+What is wrong:
 
-- `README.md` ne documente pas la préservation par défaut des bridge files existants
-- la doc utilisateur n'explique pas clairement quand utiliser `--overwrite-bridges`
+- `README.md` does not document the default preservation of existing bridge files
+- the user docs do not clearly explain when to use `--overwrite-bridges`
 
-Points à corriger :
+To fix:
 
-- ajouter une section explicite dans `README.md` sur "preserve by default / overwrite explicitly"
-- répliquer l'information dans `docs/fr/README.md`
-- ajouter au moins un exemple concret de ré-init avec `--force --overwrite-bridges`
+- add an explicit section to `README.md` on "preserve by default / overwrite explicitly"
+- replicate the information in `docs/fr/README.md`
+- add at least one concrete example of re-initializing with `--force --overwrite-bridges`
 
-## Audit de review — 2026-04-22
+## Review audit — 2026-04-22
 
 **Verdict: GO**
 
-La documentation attendue est livrée. `README.md` et `docs/fr/README.md` expliquent clairement la politique "preserve by default / overwrite explicitly", documentent `--overwrite-bridges`, et donnent un exemple concret de ré-init avec `--force --overwrite-bridges`.
+The expected documentation is delivered. `README.md` and `docs/fr/README.md` clearly explain the "preserve by default / overwrite explicitly" policy, document `--overwrite-bridges`, and give a concrete example of re-initializing with `--force --overwrite-bridges`.
 
-Points vérifiés :
+Points verified:
 
-- politique de préservation expliquée côté README EN
-- politique de préservation expliquée côté README FR
-- exemple concret de ré-init avec overwrite explicite
+- preservation policy explained in the EN README
+- preservation policy explained in the FR README
+- concrete example of re-initializing with an explicit overwrite
 
-Pas de finding bloquant sur ce diff.
+No blocking finding on this diff.

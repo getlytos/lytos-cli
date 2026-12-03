@@ -78,15 +78,15 @@ Conclusion:
 
 - Nothing to fix on this issue from the audit standpoint. It can be validated as-is.
 
-## Audit de review — 2026-04-21
+## Review audit — 2026-04-21
 
 **Verdict: GO**
 
-L'audit de review donne un GO.
+The review audit returns a GO.
 
-Points revérifiés :
+Points rechecked:
 
-- les adapters `copilot`, `gemini` et `windsurf` sont bien exposés dans `src/commands/init.ts`
-- les fichiers générés sont corrects dans `src/lib/scaffold.ts` et `src/lib/templates.ts`
-- la couverture de tests est présente dans `tests/commands/init.test.ts`
-- la doc principale est alignée dans `README.md`, `docs/fr/README.md` et la page de compatibilité du site
+- the `copilot`, `gemini` and `windsurf` adapters are exposed in `src/commands/init.ts`
+- the generated files are correct in `src/lib/scaffold.ts` and `src/lib/templates.ts`
+- test coverage is present in `tests/commands/init.test.ts`
+- the main docs are aligned in `README.md`, `docs/fr/README.md` and the site's compatibility page
