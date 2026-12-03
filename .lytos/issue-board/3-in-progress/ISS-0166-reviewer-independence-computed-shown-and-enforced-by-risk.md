@@ -7,7 +7,7 @@ effort: L
 complexity: heavy
 skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: feat/ISS-0166-reviewer-independence
 depends: []
 related: [ISS-0162]
@@ -15,8 +15,12 @@ created: 2026-11-20
 schema_version: 2
 risk: high
 assignee: fredericgalline
-updated: 2026-11-20
+updated: 2026-12-03
 started_at: 2026-11-20
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c49-c783-75e0-9e24-4a4d83e53dd3"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0166 — Reviewer independence: computed, shown in the packet and enforced by risk
 
@@ -61,3 +65,30 @@ What was built, and what the card left open.
 - **Where it shows.** `lyt report` (a "Decide first" line and an `## Independence` section, recomputed from the card, with where each value came from), `lyt gates` (the minimum per risk, the card's level), `lyt doctor` (unusable settings), `lyt review` (what it computed, and whether the reviewer was given or read from the card).
 - **Open points settled here.** Medium only warns by default (a stricter team sets `below_minimum.medium: countersign`); the card text and the ADR set the hold only at high. A `risk:` that is present but not low, medium or high is read as high. `lyt close` is not changed: it never consulted `review:`.
 - **Known limits.** The models and sessions are declared inputs: the CLI cannot prove who reviewed. A hand edit of the card is not prevented (it is a tracked markdown file) but is shown: an approval with no matching record, a record that no longer matches the models or the risk, an incomplete or typed countersignature. Nothing tells a human from an agent running `--countersign`: that is the wrapper contract's job (ISS-0168) and the App's.
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass — not run: no repository ref contains all exported commits.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete — test cases are present in the diff, but their results could not be verified.
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md) — not fully verified.
+- [ ] Documentation aligned — not fully verified.
+
+### Notes
+
+[CRITICAL] `.lytos/issue-board/4-review/ISS-0166-reviewer-independence-computed-shown-and-enforced-by-risk.md:11`  
+The declared branch does not contain commit `4629f73`, and the packet states that no repository ref contains all exported commits. The work cannot be tested as exported.
+
+[CRITICAL] `src/lib/independence-view.ts:106`  
+The verdict record stores the computed level and risk, but not the model or session values. `driftOf` therefore cannot detect a change that leaves the level unchanged: for example, replacing one level-1 reviewer model with another level-1 reviewer model produces no drift warning. This does not satisfy the reviewer DoD requirement that edits after the verdict show in the packet.
+
+[WARNING] `src/lib/independence-policy.ts:52`  
+The reviewer DoD says a verdict below the configured minimum is refused. The default medium-risk action is `warn`, which records such a verdict. The delivery notes describe this behavior, but the DoD and implementation need to be reconciled.
+
+### To fix before next review
+- [ ] Make all exported issue commits reachable from an auditable ref and update the fiche’s `branch:` field to identify it.
+- [ ] Ensure the packet identifies changes to the recorded review identities after a verdict, including changes that preserve the computed level.
+- [ ] Reconcile the below-minimum verdict behavior with the reviewer DoD and its governing policy, then verify the resulting rule.
+- [ ] Run the applicable tests and quality gates on the auditable ref.
