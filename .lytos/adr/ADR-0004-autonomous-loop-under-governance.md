@@ -15,10 +15,11 @@ pattern (as opposed to loop-A, a scheduled/cron cadence over maintenance rituals
 which is low-risk and adopted separately).
 
 Loop-B collides head-on with Lytos's constitution. The `lytos-app` manifest states
-the project **is not** "un moteur autonome de génération sans supervision", that
-"On préfère la gouvernance humaine plutôt que l'autonomie IA", and — as the
-fundamental rule — "L'IA ne décide jamais seule. Elle propose. Les humains
-gouvernent." A naive `while (true) { claude -p }` loop violates all three.
+the project **is not** "un moteur autonome de génération sans supervision" (an
+autonomous generation engine with no supervision), that "On préfère la gouvernance
+humaine plutôt que l'autonomie IA" (human governance is preferred over AI autonomy),
+and — as the fundamental rule — "L'IA ne décide jamais seule. Elle propose. Les
+humains gouvernent." (The AI never decides alone. It proposes. Humans govern.) A naive `while (true) { claude -p }` loop violates all three.
 
 Yet Lytos is, paradoxically, the framework *best* positioned to run loop-B safely,
 because it already supplies everything a loop needs to be trustworthy: a bounded
@@ -27,7 +28,7 @@ backlog, a per-issue Definition of Done (the contract), cross-model audit
 state transitions via CLI verbs. **The loop is the engine; Lytos is the rail.**
 
 This ADR records the governance contract that makes loop-B compatible with
-"l'IA ne décide jamais seule". It does not implement the loop. The CLI provides
+"l'IA ne décide jamais seule" (the AI never decides alone). It does not implement the loop. The CLI provides
 *primitives*; the AI wrapper / the App orchestrates (the CLI never calls an AI —
 see the manifest constraint "Not an AI tool").
 
