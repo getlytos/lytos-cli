@@ -8,12 +8,12 @@ complexity: standard
 domain: [method, cli, ci]
 skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: fix/ISS-0191-lytos-skills-must-be-read
 depends: []
 related: [ISS-0046, ISS-0135, ISS-0148, ISS-0186]
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-03
 schema_version: 2
 risk: medium
 assignee: fredericgalline
@@ -23,9 +23,10 @@ ai_implementer:
 skills_used: [testing]
 ai_reviewer:
   model: gpt-6.1-terra
-  session: 01a220d1-4523-7521-9e76-76923c1a8157
+  session: "codex:01a23c49-a71e-7752-a4b7-81d7c8665a70"
+  prompt_ref: skills/code-review/SKILL.md
 review: no-go
-review_at: 2026-11-28
+review_at: 2026-12-03
 reviewer: fredericgalline
 ---
 # ISS-0191 — The skills in `.lytos/skills/` must be read
@@ -452,3 +453,33 @@ with all the generated bridges, the Cursor one and its header included, gets
 none.
 
 Only the implementer has read this diff, as accepted above.
+
+## Re-audit by Codex — 2026-12-03
+
+Codex (`gpt-6.1-terra`, session `codex:01a23c49-a71e-7752-a4b7-81d7c8665a70`) re-audited this card from `lyt review ISS-0191 --export`. The verdict was landed with `lyt review --verdict no-go`. The block below could not be landed with `--accept`, because the card already holds an audit and `--overwrite` would garble it (ISS-0203), so it is kept here with its headings one level down.
+
+
+**Verdict:** NO_GO
+
+#### Checks
+- [x] Tests pass: 72 files, 1,507 tests; build, lint, typecheck and secret scan passed.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete.
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md).
+- [ ] Documentation aligned.
+
+#### Notes
+
+[WARNING] src/lib/skill-pointers.ts:111  
+A valid project skill with a 60-character folder name receives no pointer because adding `lytos-` exceeds the 64-character limit. I reproduced this with `lyt upgrade`. The issue promises a pointer for each task skill found on disk, including project-added skills.
+
+[WARNING] src/lib/bridge-check.ts:45  
+The fence scanner treats a line such as `` ```not-a-closing-fence `` as a closing fence, although its trailing text means it does not close the Markdown block. A marker on the next line is therefore counted even though it remains inside the example. I reproduced `lyt upgrade --dry-run` suppressing the warning for an `AGENTS.md` with no reading order.
+
+The reviewer item passes for the active method and repository instructions: I found no remaining claim that a tool discovers `.lytos/skills/` directly. I did not independently replay the recorded Claude Code session or measure coverage.
+
+`format:check` failed on three files. The available installed dependencies differ from this branch’s declared versions, including `tsup` 9 instead of the declared 8; I could not verify the formatting result with the branch’s locked dependencies offline.
+
+#### To fix before next review
+- [ ] Ensure valid project-added skill names receive distinct, prefixed pointers within the supported name limit, and test the boundary.
+- [ ] Keep markers inside fenced examples from suppressing the bridge warning when a fence-like line has trailing text; add a regression test.
+- [ ] Verify the formatting gate with the branch’s locked dependencies.
