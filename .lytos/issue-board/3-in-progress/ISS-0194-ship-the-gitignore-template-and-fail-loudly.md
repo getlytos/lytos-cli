@@ -8,14 +8,18 @@ complexity: standard
 domain: [cli, packaging, security]
 skill: security
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: []
 created: 2026-12-02
 schema_version: 2
 risk: high
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c45-a6a6-7830-8432-ff6f1ba68899"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0194 — Ship the .gitignore template inside the npm package, and make init fail loudly
 
@@ -86,3 +90,32 @@ design question and by `lyt upgrade`, but not by the language, profile, name and
 - [x] With no terminal, or in CI, and no `--yes`, `lyt init` asks nothing, uses the defaults, creates the scaffold and exits 0 — verify: auto
 - [x] `npm run format:check`, `lint`, `typecheck`, `secrets:scan`, `build` and `test` pass — verify: auto
 - [x] The count `init` announces equals the number of files it created — verify: auto
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass: 73 test files, 1,517 tests.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree at HEAD `2074bb0`; ISS-0194 declares no implementation branch.
+
+`format:check`, `lint`, `typecheck`, `secrets:scan`, `build`, and `test` passed. `npm pack --dry-run` listed `dist/method/gitignore.template`.
+
+[CRITICAL] `src/lib/scaffold.ts:264`  
+With `init --yes --tool claude --dry-run`, a missing bundled task skill causes an uncaught `ENOENT`, exit 1, and no reinstall guidance. This was reproduced with the bundled `code-review` skill removed.
+
+[WARNING] `src/lib/scaffold.ts:464`  
+In a fresh Git repository with an existing `.gitattributes`, init announced 57 files created when it created 56. The existing attributes file was updated but counted as created.
+
+[WARNING] `tests/packaging.test.ts:94`  
+The tarball completeness test enumerates files present under `method/`, so it cannot detect an init dependency that has disappeared from both the source directory and the tarball. The packed init test also does not exercise every optional bundled file.
+
+### To fix before next review
+- [ ] Handle missing bundled task skills during Claude dry runs with exit 2 and reinstall guidance; add a regression test.
+- [ ] Count created files separately from updated files, and test init in a repository with an existing `.gitattributes`.
+- [ ] Make the packaging test check every bundled path init can read, including optional paths, against the tarball even when a source file is absent.
