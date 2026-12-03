@@ -1,4 +1,4 @@
-# CI pipeline — runs on every push and pull request.
+# CI pipeline — runs on pull requests to main, and by hand (workflow_dispatch).
 #
 # Steps: install deps → format → lint → typecheck → secrets → build → test → verify binary.
 # Build runs before test because tests execute the compiled binary.
@@ -6,18 +6,34 @@
 # `format:check` and `secrets:scan` are gates in .lytos/quality/kit.md that ran
 # nowhere for months (ISS-0132). A gate nothing executes is not a gate, and
 # `format` proved it: src/ had never been formatted at all.
+#
+# Not on a push to main (ISS-0200): main only takes a pull request whose `ci (22)` and
+# `ci (24)` passed, so a second run after the merge tests the same code again, and Actions
+# minutes are a quota. No `paths-ignore` either: both checks are required, and a pull
+# request that skipped them would wait for them forever. A draft skips the job;
+# `ready_for_review` runs it when the draft is marked ready.
 
 name: CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+# A new push to a pull request cancels the run it replaces.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   ci:
+    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     strategy:
       matrix:
