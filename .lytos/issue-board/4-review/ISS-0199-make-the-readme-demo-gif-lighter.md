@@ -63,8 +63,8 @@ to the next.
 
 - [x] The GIF is at most half its former size and lasts the same 41.7 s (±1 s) — verify: auto
 - [x] The text of the terminal and of the chat panel stays readable at full size — verify: reviewer
-- [ ] CI passes on the pull request — verify: auto
-- [ ] The demo still reads well at the top of the README on GitHub — verify: human:product-intent
+- [x] CI passes on the pull request — verify: auto
+- [x] The demo still reads well at the top of the README on GitHub — verify: human:product-intent
 
 ## Evidence — 2026-12-03
 
@@ -76,3 +76,6 @@ to the next.
   chat text read at full size; they are softer than in the 1920 original.
 - The full frames gifsicle rebuilds from the original (`-U`) are pixel-identical to it (0
   differing pixels on frame 900), so the frames kept are the original's.
+- CI: `ci (22)` and `ci (24)` passed on #104, merged as cf97bca. `raw.githubusercontent.com` then
+  served the 2,993,627-byte file from `main`.
+- Human item: the maintainer approved the lighter demo on 2026-12-03, after the merge.
