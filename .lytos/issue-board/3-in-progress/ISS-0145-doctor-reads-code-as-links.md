@@ -6,15 +6,19 @@ priority: P2-normal
 effort: XS
 complexity: light
 domain: [cli]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: fix/ISS-0145-doctor-reads-code-as-links
 depends: []
 created: 2026-09-02
 schema_version: 2
 risk: low
-updated: 2026-09-02
+updated: 2026-12-03
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c46-6039-7b90-a547-ef39210a3595"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0145 — Writing *about* a broken link creates one
 
@@ -79,3 +83,25 @@ proved the quoted ones are skipped would pass just as well if the checker stoppe
 anything.
 
 `lyt doctor` on this repository: back to **0 errors**, 65%.
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass: 394 tests across 31 files. Lint and typecheck pass.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+[CRITICAL] `src/lib/doctor.ts:125-128`  
+Fence delimiters are matched without regard to Markdown context. Two separate inline code spans containing `~~~` cause the text between them to be removed, so a real broken prose link between them is not reported. A four-backtick fence containing a literal three-backtick line also causes a link inside the fence to be reported. Both behaviors were reproduced with `lyt doctor --json`.
+
+The repository doctor run reported 0 errors and a score of 65%. The regression test covers the basic cases but does not cover the delimiter cases above.
+
+`npm run format:check` fails on `src/lib/merge-driver.ts`, `src/lib/next.ts`, and `src/lib/scaffold.ts`, which are outside this issue’s diff. `src/lib/doctor.ts` is 752 lines; it was already over the 300-line limit before this change. Coverage was not measured.
+
+### To fix before next review
+- [ ] Handle fence and inline-code delimiters in their Markdown context, preserving real prose links and excluding links inside longer fences; add regression tests for both reproduced cases.
+- [ ] Resolve or explicitly justify the failing format gate before promotion.
