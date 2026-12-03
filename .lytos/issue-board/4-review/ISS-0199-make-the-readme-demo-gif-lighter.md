@@ -1,0 +1,78 @@
+---
+id: ISS-0199
+title: Make the README demo GIF lighter
+type: chore
+priority: P2-normal
+effort: XS
+complexity: light
+domain: [docs]
+skill: documentation
+skills_aux: []
+status: 4-review
+depends: []
+created: 2026-12-03
+schema_version: 2
+risk: low
+assignee: fredericgalline
+updated: 2026-12-03
+started_at: 2026-12-03
+---
+# ISS-0199 — Make the README demo GIF lighter
+
+## Context
+
+The demo at the top of the README, `docs/screenshots/lytos.gif`, weighs 6.2 MB. It is a
+1920×1080 screen recording at about 30 frames per second: 1,249 frames over 41.7 s. It is the
+first thing the repository page loads, and the French README shows it too.
+
+## What to do
+
+Re-encode the same recording with gifsicle, keeping its content and its duration, and replace the
+file. The READMEs keep the same path, so their markup does not change.
+
+Measured on this GIF (gifsicle 1.99, every variant re-encoded from the full frames, no lossy
+option; sizes in decimal MB, the original being 6.22 MB):
+
+| Width | Frames kept | Size |
+|---|---|---|
+| 1920 | all | 6.02 MB |
+| 1920 | 1 in 2 | 4.90 MB |
+| 1920 | 1 in 3 | 4.38 MB |
+| 1440 | 1 in 3 | 3.40 MB |
+| 1280 | 1 in 3 | 2.99 MB |
+
+Two things that look like they should help make this GIF larger: `--lossy` (120 gave 14.6 MB at
+1440 wide) and a smaller palette (48 colours gave 12.1 MB at 1920). The source has 153 colours and changes a little
+at every frame; the noise those options add defeats the reuse of unchanged pixels from one frame
+to the next.
+
+## Relevant files
+
+- `docs/screenshots/lytos.gif`
+- `README.md` and `docs/fr/README.md` reference it (unchanged)
+
+## Ready
+
+- **Out of scope** — re-recording the demo; another format (an animated WebP or a video would be
+  several times smaller, but needs another tool and a decision on where each renders); the other
+  screenshots.
+- **Solution** — full frames (`gifsicle -U`), one frame in three with a 10 cs delay (the same
+  41.7 s), 1280 wide (`--resize-method lanczos3`), `-O3`.
+
+## Definition of done
+
+- [x] The GIF is at most half its former size and lasts the same 41.7 s (±1 s) — verify: auto
+- [x] The text of the terminal and of the chat panel stays readable at full size — verify: reviewer
+- [ ] CI passes on the pull request — verify: auto
+- [ ] The demo still reads well at the top of the README on GitHub — verify: human:product-intent
+
+## Evidence — 2026-12-03
+
+- Size: 6,219,276 bytes before, 2,993,627 after (48 %). `gifsicle --info`: 1280×720, 402 frames
+  (gifsicle merges identical consecutive frames and adds up their delays), 4,170 cs in total
+  against 4,167 cs for the original.
+- Readability: a frame of the new file (`lyt board` in the terminal, the agent's steps in the
+  chat panel) was compared by eye with the original. The board, the issue ids in grey and the
+  chat text read at full size; they are softer than in the 1920 original.
+- The full frames gifsicle rebuilds from the original (`-U`) are pixel-identical to it (0
+  differing pixels on frame 900), so the frames kept are the original's.
