@@ -108,13 +108,7 @@ const REMOTE_FILES = [
 ];
 
 export type LytosTool =
-  | "claude"
-  | "cursor"
-  | "codex"
-  | "copilot"
-  | "gemini"
-  | "windsurf"
-  | "none";
+  "claude" | "cursor" | "codex" | "copilot" | "gemini" | "windsurf" | "none";
 
 /**
  * Every tool that produces a bridge file (i.e. `none` excluded). Used as
