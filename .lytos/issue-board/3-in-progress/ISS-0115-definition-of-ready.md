@@ -6,22 +6,22 @@ priority: P1-high
 effort: M
 complexity: standard
 domain: [cli, method]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: feat/ISS-0115-ready-checks-what-it-documents
 depends: []
 created: 2026-08-09
-updated: 2026-08-31
+updated: 2026-12-03
 schema_version: 2
 assignee: Claude
 started_at: 2026-08-09
 review: no-go
-review_at: 2026-08-31
+review_at: 2026-12-03
 reviewer: fredericgalline
 ai_reviewer:
-  model: gpt-5
-  session: codex-api
+  model: gpt-6.1-terra
+  session: "codex:01a23c47-100d-72b1-bf44-3d21e8f53523"
   prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0115 — Catch ambiguity before spending tokens on it
@@ -216,3 +216,31 @@ now name the `effort` threshold, the unstated-effort stance, the gap codes `lyt 
 does is the drift this issue exists to prevent.
 
 366 tests green.
+
+## Re-audit by Codex — 2026-12-03
+
+Codex (`gpt-6.1-terra`, session `codex:01a23c47-100d-72b1-bf44-3d21e8f53523`) re-audited this card from `lyt review ISS-0115 --export`. The verdict was landed with `lyt review --verdict no-go`. The block below could not be landed with `--accept`, because the card already holds an audit and `--overwrite` would garble it (ISS-0203), so it is kept here with its headings one level down.
+
+
+**Verdict:** NO_GO
+
+#### Checks
+- [x] Tests pass (366 tests)
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+#### Notes
+[CRITICAL] `src/lib/ready.ts:66` and `src/lib/ready.ts:95` count declarations inside fenced code blocks as the issue’s Ready criteria. A test with scope, constraints and out-of-scope examples inside a fence returned `ready: true`, allowing an issue with no actual declarations through `lyt next`.
+
+[WARNING] `src/lib/linter.ts:275` limits the Ready warning to schema-v2 issues, while `method/issue-board/templates/issue-task.md` does not set `schema_version`. A non-ready sprint issue created from that template therefore receives no Ready warning, contrary to the documented lint behavior.
+
+[WARNING] `src/lib/ready.ts:9` describes three criteria but omits the scope and constraints required for M-and-larger issues. The lint fix message at `src/lib/linter.ts:294` also omits those fields.
+
+Typecheck and ESLint passed. `format:check` failed on three files, but the installed Prettier version differs from the branch lockfile, so that result does not establish whether the locked gate passes. The dependency audit could not be verified without network access.
+
+#### To fix before next review
+- [ ] Exclude fenced examples from Ready analysis and add a regression proving they cannot make an issue eligible.
+- [ ] Make lint flag non-ready sprint issues created from the shipped task template, with a regression.
+- [ ] Align the Ready documentation and lint remediation message with the criteria enforced for M-and-larger issues.
+- [ ] Verify the formatting and dependency-audit gates with the branch’s locked dependencies and registry access.
