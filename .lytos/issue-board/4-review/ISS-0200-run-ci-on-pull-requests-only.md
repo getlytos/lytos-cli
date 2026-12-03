@@ -61,7 +61,7 @@ change.
 
 - [x] `actionlint` reports nothing on `ci.yml` — verify: auto
 - [x] `ci.yml` has no `push` trigger, and the job and matrix are unchanged — verify: auto
-- [ ] While the pull request is a draft, the job does not run — verify: auto
+- [x] While the pull request is a draft, the job does not run — verify: auto
 - [ ] Marked ready for review, the pull request runs `ci (22)` and `ci (24)`, and both pass — verify: auto
 
 ## Evidence — 2026-12-03
@@ -70,3 +70,6 @@ change.
 - The diff touches the header comment, `on:`, a new `concurrency:` and `permissions:`, and two
   lines of the job (`if:`, `timeout-minutes:`). The steps and `matrix.node-version: [22, 24]` are
   unchanged, so the checks are still named `ci (22)` and `ci (24)`.
+- Draft: #105 was opened as a draft. Run 47121081652 (`pull_request`) completed with its one job,
+  `ci`, skipped in 0 s; the matrix is not expanded for a skipped job, so `ci (22)` and `ci (24)`
+  stayed expected, and a draft cannot be merged anyway.
