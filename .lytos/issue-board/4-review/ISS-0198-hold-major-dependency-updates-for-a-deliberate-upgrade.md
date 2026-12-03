@@ -14,7 +14,7 @@ created: 2026-12-02
 schema_version: 2
 risk: low
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
 ---
 # ISS-0198 — Hold major dependency updates for a deliberate upgrade
@@ -52,5 +52,14 @@ applies to version updates only.
 ## Definition of done
 
 - [x] Only the npm block of `dependabot.yml` changes; the `github-actions` block is untouched — verify: reviewer
-- [ ] CI passes on the pull request — verify: auto
+- [x] CI passes on the pull request — verify: auto
 - [ ] The policy (majors by hand, minors and patches grouped) is the one the maintainer wants — verify: human:product-intent
+
+## Evidence — 2026-12-03
+
+- CI: `ci (22)` and `ci (24)` passed on #102, merged as 18dbcda.
+- First run under the policy: Dependabot closed #95 (commander 15) and #96 (the development group
+  with TypeScript 7) once #102 landed, and opened #103 with minor and patch updates only
+  (`@eslint/js`, `@types/node`, `prettier`, `typescript-eslint`). Its CI failed on `format:check`:
+  prettier 3.10 lays out short union types on one line. Three files were reformatted on its branch,
+  then it passed and was merged as fe051f3.
