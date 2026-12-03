@@ -6,22 +6,22 @@ priority: P1-high
 effort: M
 complexity: heavy
 domain: [cli, method]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: feat/ISS-0114-flag-the-gates-nothing-carries
 depends: [ISS-0107]
 created: 2026-08-09
-updated: 2026-08-31
+updated: 2026-12-03
 schema_version: 2
 assignee: Claude
 started_at: 2026-08-09
 review: no-go
-review_at: 2026-08-31
+review_at: 2026-12-03
 reviewer: fredericgalline
 ai_reviewer:
-  model: gpt-5
-  session: codex-api
+  model: gpt-6.1-terra
+  session: "codex:01a23c45-f0f1-70f3-8634-7faf008a0603"
   prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0114 — Rigor follows the blast radius, not the other way round
@@ -263,3 +263,33 @@ which was testing an implementation shortcut rather than the contract. Three new
 real behaviour — prose ignored, fenced sample ignored, actual DoD item read.
 
 383 tests green.
+
+## Re-audit by Codex — 2026-12-03
+
+Codex (`gpt-6.1-terra`, session `codex:01a23c45-f0f1-70f3-8634-7faf008a0603`) re-audited this card from `lyt review ISS-0114 --export`. The verdict was landed with `lyt review --verdict no-go`. The block below could not be landed with `--accept`, because the card already holds an audit and `--overwrite` would garble it (ISS-0203), so it is kept here with its headings one level down.
+
+
+**Verdict:** NO_GO
+
+#### Checks
+- [x] Tests pass (383)
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+#### Notes
+[CRITICAL] `src/lib/quality.ts:371-378` recognizes reviewer and human pins, but `src/lib/dod.ts:30-67` does not recognize those verification modes with pins. A `verify: human:product-intent` item is treated as unqualified and defaults to auto; a reviewer item is also unqualified. The gate report can therefore say a judgment is carried while the DoD parser assigns it to the wrong verifier.
+
+[CRITICAL] `src/lib/quality.ts:417-420` labels every unpinned machine gate `unpinnedButRun` without checking whether it runs. The project’s mandatory `deps-audit` is absent from `.github/workflows/ci.yml:41-60`. The command consequently does not flag all missing mandatory gates and can report execution that has not occurred.
+
+[WARNING] `src/lib/quality.ts:371-378` scans all text in the DoD section for pins, including prose and pins with a verification mode that does not match the gate’s kind. Either can falsely suppress an uncarried-gate warning.
+
+[WARNING] `src/lib/quality.ts` is 423 lines, exceeding the 300-line file limit.
+
+Typecheck and lint passed. The local format check failed on three files, but the available installation used Prettier 3.10.1 while the branch lockfile specifies 3.8.3, so that result does not establish a branch formatting defect. The supplied PR evidence records successful CI checks. The audit used an extracted copy of the declared branch because the checkout’s Git metadata was read-only.
+
+#### To fix before next review
+- [ ] Parse reviewer and human pins consistently throughout DoD analysis and gate coverage, preserving who is responsible for each judgment.
+- [ ] Report unpinned machine gates without asserting they ran unless execution is established; cover the missing-gate case with a regression.
+- [ ] Count only valid DoD checklist-item pins whose verification mode matches the gate kind, with regression tests for prose and mismatched modes.
+- [ ] Bring the changed quality module within the project’s file-size rule.
