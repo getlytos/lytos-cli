@@ -16,6 +16,10 @@ risk: medium
 assignee: fredericgalline
 updated: 2026-12-03
 started_at: 2026-12-03
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-40c0-7180-a60a-2c8ae838af6e"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0200 — Run CI on pull requests only
 
@@ -75,3 +79,20 @@ change.
   stayed expected, and a draft cannot be merged anyway.
 - Ready: once #105 was marked ready for review, a `pull_request` run on ed54304 ran `ci (22)` and
   `ci (24)`, and both passed.
+
+## Audit — 2026-12-03
+
+**Verdict:** GO
+
+### Checks
+- [x] Tests pass in both required CI jobs; see local test limitation below
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [x] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree at HEAD `2074bb0`; the issue declares no implementation branch.
+
+`actionlint` passed on `.github/workflows/ci.yml`. The workflow retains the job, matrix, and steps while adding the requested triggers, draft condition, concurrency, timeout, and permissions. The recorded draft run was skipped; the supplied GitHub evidence shows a successful run after the PR was marked ready and both required checks passing on PR #105.
+
+The local full suite had one timeout: 1,516 tests passed and one failed in `tests/commands/skill-pointers.test.ts:160`. That file passed all 17 tests when rerun separately. Both required CI jobs passed; the local timeout is recorded here as a verification limitation.
