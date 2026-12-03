@@ -6,17 +6,21 @@ priority: P1-high
 effort: M
 complexity: standard
 domain: [method, ci]
-skill: 
+skill: ""
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 branch: docs/ISS-0148-the-review-loop-is-not-free-every-verdic
 depends: []
 created: 2026-09-05
 schema_version: 2
 risk: low
 assignee: fredericgalline
-updated: 2026-09-05
+updated: 2026-12-03
 started_at: 2026-09-05
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c48-838e-7260-8c35-5d534f7ed8c6"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0148 — Every verdict is a CI run
 
@@ -297,3 +301,33 @@ but no repository with live protection was used to confirm it end to end.
 
 `npm test` : 394 tests green. `ci (20)` and `ci (22)` green on the final commit.
 
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass — the fiche reports 394 passing tests; checks were not run because no ref contains the complete exported work.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [ ] Documentation aligned
+
+### Notes
+
+[CRITICAL] `.lytos/issue-board/4-review/ISS-0148-the-review-loop-is-not-free.md:11`  
+The declared branch does not contain commit `5e9873f`, and no repository ref contains every commit in the export. The work cannot be tested as exported.
+
+[CRITICAL] `.lytos/issue-board/4-review/ISS-0148-the-review-loop-is-not-free.md:166`  
+The auto criterion requires skip markers to be tested on `push`, `pull_request`, and under branch protection. The recorded experiment covers `pull_request`; it provides no test result for `push` and explicitly says live branch protection was not tested. The criterion remains unproven.
+
+[WARNING] `.lytos/issue-board/4-review/ISS-0148-the-review-loop-is-not-free.md`  
+The original guidance claims the PR retains previous checks and recommends a skipped closing commit. Later sections correct those claims, leaving contradictory instructions in the same fiche.
+
+[WARNING] `method/skills/git-workflow/SKILL.md:337`  
+The guidance says two things were tested on a repository with both event types, but the recorded evidence does not establish a `push` test or a live branch-protection test. The documented ordering also puts a fiche commit after the green run, while requiring the merge head to have been tested.
+
+[WARNING] Commits `d9ab8dd` and `fe15387` have French commit messages, contrary to the repository’s English-language rule.
+
+### To fix before next review
+- [ ] Provide a reproducible ref containing the complete work and correct the fiche’s `branch:` field.
+- [ ] Record actual skip-marker tests for `push` and live branch protection, as required by the auto criterion.
+- [ ] Reconcile the fiche and workflow guidance so the ordering and claims match the observed evidence.
