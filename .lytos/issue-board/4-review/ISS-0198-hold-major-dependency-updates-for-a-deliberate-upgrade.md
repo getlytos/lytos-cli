@@ -16,6 +16,10 @@ risk: low
 assignee: fredericgalline
 updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c4c-1165-7ae1-830d-f7877838df4b"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0198 — Hold major dependency updates for a deliberate upgrade
 
@@ -63,3 +67,23 @@ applies to version updates only.
   (`@eslint/js`, `@types/node`, `prettier`, `typescript-eslint`). Its CI failed on `format:check`:
   prettier 3.10 lays out short union types on one line. Three files were reformatted on its branch,
   then it passed and was merged as fe051f3.
+
+## Audit — 2026-12-03
+
+**Verdict:** GO_PENDING_HUMAN
+
+### Checks
+- [x] Tests pass: 1,517 tests across 73 files
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [x] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree at HEAD `2074bb0`; the issue declares no implementation branch.
+
+`.github/dependabot.yml:19`–`39` restricts both npm groups to minor and patch updates and ignores major version updates. The implementation commit leaves the `github-actions` block unchanged. The source changes in the supplied diff are formatting only, and `format:check` passes.
+
+The captured PR evidence reports successful `ci (22)` and `ci (24)` checks for PR #102, whose merge commit is `18dbcda`. Coverage was not measured separately; the change adds no production functions.
+
+### Awaiting human judgment
+- [ ] The policy (majors by hand, minors and patches grouped) is the one the maintainer wants — verify: human:product-intent
